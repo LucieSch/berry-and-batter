@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="cakeBaking" nsURI="http://www.example.org/cakeBaking" nsPrefix="cakeBaking">
+  <eClassifiers xsi:type="ecore:EClass" name="Recipe">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="uses" upperBound="-1" eType="#//IngredientAmount"
+        derived="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="recipeSteps" upperBound="-1"
+        eType="#//RecipeStep" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="produces" upperBound="-1"
+        eType="#//Product" eOpposite="#//Product/producedBy"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="author" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="estimatedTime" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt">
+      <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
+        <details key="documentation" value="time for making (including baking) in minutes"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="serving" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Ingredient" eSuperTypes="#//Product"/>
+  <eClassifiers xsi:type="ecore:EClass" name="IngredientAmount">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="amount" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EFloat"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="unit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ingredient" lowerBound="1"
+        eType="#//Product" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="RecipeStep">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="ingredients" upperBound="-1"
+        eType="#//IngredientAmount" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="description" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="duration" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Product" abstract="true">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="producedBy" upperBound="-1"
+        eType="#//Recipe" eOpposite="#//Recipe/produces"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="description" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Sponge" eSuperTypes="#//Product">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="diameter" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Decoration" eSuperTypes="#//Product"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Cover" eSuperTypes="#//Product"/>
+  <eClassifiers xsi:type="ecore:EClass" name="Filling" eSuperTypes="#//Product"/>
+  <eClassifiers xsi:type="ecore:EClass" name="CakeTier" eSuperTypes="#//Product">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="sponge" lowerBound="1"
+        upperBound="-1" eType="#//Sponge" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="filling" upperBound="-1"
+        eType="#//Filling" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="cover" eType="#//Cover"
+        containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="decoration" upperBound="-1"
+        eType="#//Decoration" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Cake" eSuperTypes="#//Product">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="caketiers" lowerBound="1"
+        upperBound="-1" eType="#//CakeTier" containment="true"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Bakery">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="recipe" upperBound="-1"
+        eType="#//Recipe" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="product" upperBound="-1"
+        eType="#//Product" containment="true"/>
+  </eClassifiers>
+</ecore:EPackage>
