@@ -1,16 +1,23 @@
-import { computed, Injectable, OnInit, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { CakeBakingFactory } from '../../cakeBaking/cake-baking-factory';
 import {
   CakeBakingPackage,
   Cover,
   Decoration,
   Filling,
+  Ingredient,
   IngredientAmount,
   Product,
   Recipe,
   RecipeStep,
   Sponge,
 } from '../..';
+import { COVERS } from '../data/predefined-components/covers';
+import { FILLINGS } from '../data/predefined-components/fillings';
+import { SPONGES } from '../data/predefined-components/sponges';
+import { DECORATIONS } from '../data/predefined-components/decorations';
+import { INGREDIENTS } from '../data/predefined-components/ingredients';
+import { RECIPES } from '../data/predefined-components/recipes';
 
 export interface RecipeUpdate {
   name?: string;
@@ -58,6 +65,12 @@ export class BakeryService {
    * Products signal to hold the list of products in the bakery.
    */
   private readonly _products = signal<Product[]>([]);
+
+  /**
+   * Mappings for predefined component data to model objects.
+   */
+  private _recipeMap = new Map<string, Recipe>();
+  private _ingredientMap = new Map<string, Ingredient>();
 
   /**
    * Readonly signal to expose the recipes to other components or services.
@@ -113,7 +126,83 @@ export class BakeryService {
     this.initializeBakery();
   }
 
-  private initializeBakery() {}
+  private initializeIngredients() {
+    INGREDIENTS.forEach((ingredientDef) => {
+      const ingredient = this.createIngredient(ingredientDef.name, ingredientDef.description);
+      this._ingredientMap.set(ingredientDef.id, ingredient);
+    });
+  }
+
+  private initializeRecipes() {
+    RECIPES.forEach((recipeDef) => {
+      const recipe = this.createRecipe(
+        recipeDef.name,
+        recipeDef.author,
+        recipeDef.estimatedTime,
+        recipeDef.servings,
+      );
+
+      recipeDef.recipeSteps.forEach((recipeStepDef) => {
+        const recipeStep = this.createRecipeStep(
+          recipeStepDef.title,
+          recipeStepDef.description,
+          recipeStepDef.duration,
+        );
+        recipeStepDef.ingredients.forEach((ingredientAmountDef) => {
+          const ingredientAmount = this.createIngredientAmount(
+            this._ingredientMap.get(ingredientAmountDef.ingredient.id)!,
+            ingredientAmountDef.amount,
+            ingredientAmountDef.unit,
+          );
+          this.addIngredientToRecipeStep(recipeStep, ingredientAmount);
+        });
+        this.addRecipeStep(recipe, recipeStep);
+      });
+
+      this._recipeMap.set(recipeDef.id, recipe);
+    });
+  }
+
+  private initializeCovers() {
+    COVERS.forEach((coverDef) => {
+      const cover = this.createCover(coverDef.name, coverDef.description);
+      const recipe = this._recipeMap.get(coverDef.recipeId);
+      if (recipe) this.linkRecipeToProduct(recipe, cover);
+    });
+  }
+
+  private initializeFillings() {
+    FILLINGS.forEach((fillingDef) => {
+      const filling = this.createFilling(fillingDef.name, fillingDef.description);
+      const recipe = this._recipeMap.get(fillingDef.recipeId);
+      if (recipe) this.linkRecipeToProduct(recipe, filling);
+    });
+  }
+
+  private initializeSponges() {
+    SPONGES.forEach((spongeDef) => {
+      const sponge = this.createSponge(spongeDef.name, spongeDef.description, spongeDef.diameter);
+      const recipe = this._recipeMap.get(spongeDef.recipeId);
+      if (recipe) this.linkRecipeToProduct(recipe, sponge);
+    });
+  }
+
+  private initializeDecorations() {
+    DECORATIONS.forEach((decorationDef) => {
+      const decoration = this.createDecoration(decorationDef.name, decorationDef.description);
+      const recipe = this._recipeMap.get(decorationDef.recipeId);
+      if (recipe) this.linkRecipeToProduct(recipe, decoration);
+    });
+  }
+
+  private initializeBakery() {
+    this.initializeIngredients();
+    this.initializeRecipes();
+    this.initializeCovers();
+    this.initializeFillings();
+    this.initializeSponges();
+    this.initializeDecorations();
+  }
 
   public addRecipe(recipe: Recipe) {
     this._bakery.getRecipe().add(recipe);
@@ -176,13 +265,14 @@ export class BakeryService {
     return ingredient;
   }
 
-  public createRecipe(name: string, author: string, estiamtedTime: number, servings: number) {
+  public createRecipe(name: string, author: string, estimatedTime: number, servings: number) {
     const recipe = this.factory.createRecipe();
     recipe.setName(name);
     recipe.setAuthor(author);
-    recipe.setEstimatedTime(estiamtedTime);
+    recipe.setEstimatedTime(estimatedTime);
     recipe.setServing(servings);
     this.addRecipe(recipe);
+    return recipe;
   }
 
   public createRecipeStep(title: string, description: string, duration: number) {
