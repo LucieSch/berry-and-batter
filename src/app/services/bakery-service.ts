@@ -325,7 +325,7 @@ export class BakeryService {
   }
 
   public linkRecipeToProduct(recipe: Recipe, product: Product) {
-    recipe.getProduces().add(product);
+    product.getProducedBy().add(recipe);
   }
 
   /**
