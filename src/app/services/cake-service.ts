@@ -98,7 +98,7 @@ export class CakeService {
   }
 
   public removeCoverFromTier(tier: CakeTier) {
-    tier.setCover(null);
+    tier.eUnset(CakeBakingPackage.CAKE_TIER__COVER);
     this.notifyCakeChanged();
   }
 
