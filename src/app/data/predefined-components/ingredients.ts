@@ -1,0 +1,136 @@
+import { IngredientDefinition } from '../../models/product-interface';
+
+export const INGREDIENTS: IngredientDefinition[] = [
+  {
+    id: 'flour',
+    name: 'Wheat flour',
+    description: 'Fine wheat flour, suitable for baking cakes and sponges.',
+    recipeId: '',
+  },
+  {
+    id: 'sugar',
+    name: 'Granulated sugar',
+    description: 'Fine white sugar used for sweetening and adding structure to baked goods.',
+    recipeId: '',
+  },
+  {
+    id: 'eggs',
+    name: 'Eggs',
+    description: 'Fresh medium-sized chicken eggs used for binding and creating a light texture.',
+    recipeId: '',
+  },
+  {
+    id: 'butter',
+    name: 'Butter',
+    description: 'Unsalted butter used for baking, fillings and creams.',
+    recipeId: '',
+  },
+  {
+    id: 'milk',
+    name: 'Milk',
+    description: 'Whole milk used to add moisture and richness.',
+    recipeId: '',
+  },
+  {
+    id: 'dark-chocolate',
+    name: 'Dark chocolate',
+    description: 'Dark chocolate with approximately 55–70% cocoa content.',
+    recipeId: '',
+  },
+  {
+    id: 'cocoa-powder',
+    name: 'Cocoa powder',
+    description: 'Unsweetened cocoa powder for chocolate-flavoured baked goods and creams.',
+    recipeId: '',
+  },
+  {
+    id: 'baking-powder',
+    name: 'Baking powder',
+    description: 'Leavening agent used to create light and fluffy cake sponges.',
+    recipeId: '',
+  },
+  {
+    id: 'vanilla-extract',
+    name: 'Vanilla extract',
+    description: 'Natural vanilla extract for flavouring creams and cake batters.',
+    recipeId: '',
+  },
+  {
+    id: 'heavy-cream',
+    name: 'Heavy cream',
+    description: 'Cream with approximately 30–35% fat content, suitable for whipping.',
+    recipeId: '',
+  },
+  {
+    id: 'mascarpone',
+    name: 'Mascarpone',
+    description: 'Rich Italian cream cheese used for smooth and creamy fillings.',
+    recipeId: '',
+  },
+  {
+    id: 'cream-cheese',
+    name: 'Cream cheese',
+    description: 'Soft, full-fat cream cheese used for frostings and fillings.',
+    recipeId: '',
+  },
+  {
+    id: 'powdered-sugar',
+    name: 'Powdered sugar',
+    description: 'Finely ground sugar used for smooth buttercreams and frostings.',
+    recipeId: '',
+  },
+  {
+    id: 'strawberries',
+    name: 'Strawberries',
+    description: 'Fresh strawberries used for fruit fillings and decoration.',
+    recipeId: '',
+  },
+  {
+    id: 'raspberries',
+    name: 'Raspberries',
+    description: 'Fresh or frozen raspberries used for fruit fillings.',
+    recipeId: '',
+  },
+  {
+    id: 'lemon',
+    name: 'Lemon',
+    description: 'Fresh lemon juice and zest used to add a refreshing citrus flavour.',
+    recipeId: '',
+  },
+  {
+    id: 'gelatin',
+    name: 'Gelatin',
+    description: 'Gelatin powder used to stabilise creams and fruit fillings.',
+    recipeId: '',
+  },
+  {
+    id: 'cornstarch',
+    name: 'Cornstarch',
+    description: 'Fine starch used to thicken fruit fillings and creams.',
+    recipeId: '',
+  },
+  {
+    id: 'salt',
+    name: 'Salt',
+    description: 'Fine salt used to balance sweetness and enhance flavour.',
+    recipeId: '',
+  },
+  {
+    id: 'fondant',
+    name: 'White fondant',
+    description: 'Ready-to-use sugar paste for covering and decorating cakes.',
+    recipeId: '',
+  },
+  {
+    id: 'food-colouring',
+    name: 'Food colouring',
+    description: 'Food-safe colouring used to add colour to creams and decorations.',
+    recipeId: '',
+  },
+  {
+    id: 'ground-almonds',
+    name: 'Ground almonds',
+    description: 'Finely ground almonds used to add flavour and moisture to baked goods.',
+    recipeId: '',
+  },
+];
