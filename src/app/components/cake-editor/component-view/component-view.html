@@ -1,1 +1,21 @@
-<p>component-view works!</p>
+<p>Make it your own</p>
+<p>Choose a tier, then a component.</p>
+<div class="tab-group">
+  <div>
+    <button (click)="displaySponges()" [class.active]="activeTab() === 'sponges'">Sponges</button>
+    <button (click)="displayFillings()" [class.active]="activeTab() === 'fillings'">
+      Fillings
+    </button>
+  </div>
+  <div>
+    <button (click)="displayCovers()" [class.active]="activeTab() === 'covers'">Covers</button>
+    <button (click)="displayDecorations()" [class.active]="activeTab() === 'decorations'">
+      Decorations
+    </button>
+  </div>
+</div>
+<div class="product-list">
+  @for (product of displayedProducts(); track $index) {
+    <app-component-card [product]="product" />
+  }
+</div>

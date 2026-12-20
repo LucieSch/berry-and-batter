@@ -1,0 +1,23 @@
+.product-list {
+  overflow-y: auto;
+}
+
+.tab-group {
+  display: flex;
+}
+
+.tab-group button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-group button:hover {
+  background-color: gray;
+}
+
+.tab-group button.active {
+  background-color: black;
+  color: white;
+}
