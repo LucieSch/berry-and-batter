@@ -1,0 +1,9 @@
+.product-caption {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.product-caption p {
+  margin: 0;
+}

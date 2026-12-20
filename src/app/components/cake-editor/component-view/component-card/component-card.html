@@ -1,1 +1,14 @@
-<p>component-card works!</p>
+<div (click)="cardClicked()">
+  <p>{{ product().getName() }}</p>
+  @if (selected()) {
+    <div class="product-caption">
+      <ng-icon name="lucideCheck"></ng-icon>
+      <p>Added to tier</p>
+    </div>
+  } @else {
+    <div class="product-caption">
+      <ng-icon name="lucidePlus"></ng-icon>
+      <p>Add to selected tier</p>
+    </div>
+  }
+</div>
