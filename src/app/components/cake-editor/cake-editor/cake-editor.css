@@ -1,0 +1,16 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cake-name-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cake-editor {
+  display: flex;
+  justify-content: space-between;
+}
