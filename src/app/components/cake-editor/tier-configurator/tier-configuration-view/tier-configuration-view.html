@@ -1,1 +1,30 @@
-<p>tier-configuration-view works!</p>
+<div [class.selected]="selected()">
+  <div class="header">
+    <p>{{ tier().getName() }}</p>
+    <button (click)="deleteTier($event)"><ng-icon name="lucideTrash"></ng-icon></button>
+  </div>
+  @for (sponge of tier().getSponge(); track $index) {
+    <div>
+      <span>S</span>
+      <span>{{ sponge.getName() }}</span>
+    </div>
+  }
+  @for (filling of tier().getFilling(); track $index) {
+    <div>
+      <span>F</span>
+      <span>{{ filling.getName() }}</span>
+    </div>
+  }
+  @for (decoration of tier().getDecoration(); track $index) {
+    <div>
+      <span>D</span>
+      <span>{{ decoration.getName() }}</span>
+    </div>
+  }
+  @if (tier().getCover()) {
+    <div>
+      <span>C</span>
+      <span>{{ tier().getCover().getName() }}</span>
+    </div>
+  }
+</div>

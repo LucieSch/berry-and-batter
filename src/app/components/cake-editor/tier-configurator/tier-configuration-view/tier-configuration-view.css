@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tier-component {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.selected {
+  background-color: lightgray;
+}
