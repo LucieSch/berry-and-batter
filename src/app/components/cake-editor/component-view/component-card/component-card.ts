@@ -12,12 +12,10 @@ import { Product } from '../../../../..';
 })
 export class ComponentCard {
   product = input.required<Product>();
-  onClick = output();
 
   selected = signal<boolean>(false);
 
   cardClicked() {
     this.selected.update((oldSelected) => !oldSelected);
-    this.onClick.emit();
   }
 }
