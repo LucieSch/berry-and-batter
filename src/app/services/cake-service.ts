@@ -70,45 +70,40 @@ export class CakeService {
     this.notifyCakeChanged();
   }
 
-  public addSpongeToTier(tier: CakeTier, sponge: Sponge) {
-    tier.getSponge().add(this.copyProduct(sponge));
+  public addProductToTier(tier: CakeTier, product: Product) {
+    switch (product.eClass().getClassifierId()) {
+      case CakeBakingPackage.SPONGE:
+        if (tier.getSponge().size() <= 1) return;
+        tier.getSponge().remove(product as Sponge);
+        break;
+      case CakeBakingPackage.FILLING:
+        tier.getFilling().add(this.copyProduct(product as Filling));
+        break;
+      case CakeBakingPackage.COVER:
+        tier.setCover(this.copyProduct(product as Cover));
+        break;
+      case CakeBakingPackage.DECORATION:
+        tier.getDecoration().add(this.copyProduct(product as Decoration));
+        break;
+    }
     this.notifyCakeChanged();
   }
 
-  public removeSpongeFromTier(tier: CakeTier, sponge: Sponge) {
-    if (tier.getSponge().size() <= 1) return;
-
-    tier.getSponge().remove(sponge);
-    this.notifyCakeChanged();
-  }
-
-  public addFillingToTier(tier: CakeTier, filling: Filling) {
-    tier.getFilling().add(this.copyProduct(filling));
-    this.notifyCakeChanged();
-  }
-
-  public removeFillingFromTier(tier: CakeTier, filling: Filling) {
-    tier.getFilling().remove(filling);
-    this.notifyCakeChanged();
-  }
-
-  public addCoverToTier(tier: CakeTier, cover: Cover) {
-    tier.setCover(this.copyProduct(cover));
-    this.notifyCakeChanged();
-  }
-
-  public removeCoverFromTier(tier: CakeTier) {
-    tier.eUnset(CakeBakingPackage.CAKE_TIER__COVER);
-    this.notifyCakeChanged();
-  }
-
-  public addDecorationToTier(tier: CakeTier, decoration: Decoration) {
-    tier.getDecoration().add(this.copyProduct(decoration));
-    this.notifyCakeChanged();
-  }
-
-  public removeDecorationFromTier(tier: CakeTier, decoration: Decoration) {
-    tier.getDecoration().remove(decoration);
+  public removeProductFromTier(tier: CakeTier, product: Product) {
+    switch (product.eClass().getClassifierId()) {
+      case CakeBakingPackage.SPONGE:
+        tier.getSponge().add(this.copyProduct(product as Sponge));
+        break;
+      case CakeBakingPackage.FILLING:
+        tier.getFilling().remove(product as Filling);
+        break;
+      case CakeBakingPackage.COVER:
+        tier.eUnset(CakeBakingPackage.CAKE_TIER__COVER);
+        break;
+      case CakeBakingPackage.DECORATION:
+        tier.getDecoration().remove(product as Decoration);
+        break;
+    }
     this.notifyCakeChanged();
   }
 
