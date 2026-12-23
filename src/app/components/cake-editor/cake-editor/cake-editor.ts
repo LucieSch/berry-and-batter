@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentView } from '../component-view/component-view';
 import { CakePreview } from '../cake-preview/cake-preview';
 import { TierConfigurator } from '../tier-configurator/tier-configurator';
+import { CakeTier } from '../../../..';
 
 @Component({
   imports: [ComponentView, CakePreview, TierConfigurator],
@@ -9,4 +10,10 @@ import { TierConfigurator } from '../tier-configurator/tier-configurator';
   styleUrl: './cake-editor.css',
   templateUrl: './cake-editor.html',
 })
-export class CakeEditor {}
+export class CakeEditor {
+  selectedTier = signal<CakeTier | undefined>(undefined);
+
+  updateSelectedTier(tier: CakeTier) {
+    this.selectedTier.set(tier);
+  }
+}

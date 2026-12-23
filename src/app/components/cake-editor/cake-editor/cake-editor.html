@@ -16,7 +16,7 @@
   <p>2 tiers · 16 servings · 60 minutes</p>
 </div>
 <div class="cake-editor">
-  <app-component-view />
+  <app-component-view [selectedTier]="selectedTier()" />
   <app-cake-preview />
-  <app-tier-configurator />
+  <app-tier-configurator (tierSelected)="updateSelectedTier($event)" />
 </div>

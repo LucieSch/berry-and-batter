@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 import { CakeService } from '../../../services/cake-service';
 import { BakeryService } from '../../../services/bakery-service';
 import { TierConfigurationView } from './tier-configuration-view/tier-configuration-view';
@@ -19,17 +19,20 @@ export class TierConfigurator {
   cake = this._cakeService.cakeView;
   selectedTier: CakeTier | undefined;
 
+  tierSelected = output<CakeTier>();
+
   constructor() {
     if (!this.cake()) {
       const sponge = this._cakeService.copyProduct(this._bakeryService.sponges()[0]);
       const tier = this._cakeService.createCakeTier('Tier no. 1', '', sponge);
-      this.selectedTier = tier;
+      this.select(tier);
       this._cakeService.createCake('Your New Cake', '', tier);
     }
   }
 
   select(tier: CakeTier) {
     this.selectedTier = tier;
+    this.tierSelected.emit(tier);
   }
 
   deleteTier(tier: CakeTier) {

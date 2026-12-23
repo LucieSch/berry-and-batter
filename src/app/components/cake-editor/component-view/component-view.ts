@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { BakeryService } from '../../../services/bakery-service';
-import { Cover, Decoration, Filling, Sponge } from '../../../..';
+import { CakeTier } from '../../../..';
 import { ComponentCard } from './component-card/component-card';
+import { CakeService } from '../../../services/cake-service';
 
 @Component({
   imports: [ComponentCard],
@@ -15,6 +16,8 @@ export class ComponentView {
   private _fillings = this._bakeryService.fillings;
   private _covers = this._bakeryService.covers;
   private _decorations = this._bakeryService.decorations;
+
+  selectedTier = input.required<CakeTier | undefined>();
 
   activeTab = signal<'sponges' | 'fillings' | 'covers' | 'decorations'>('sponges');
   displayedProducts = computed(() => {
@@ -30,6 +33,8 @@ export class ComponentView {
         return this._decorations();
     }
   });
+
+  cakeService = inject(CakeService);
 
   displaySponges() {
     this.activeTab.set('sponges');

@@ -13,9 +13,19 @@ import { Product } from '../../../../..';
 export class ComponentCard {
   product = input.required<Product>();
 
+  productAdded = output<Product>();
+  productRemoved = output<Product>();
+
   selected = signal<boolean>(false);
 
   cardClicked() {
-    this.selected.update((oldSelected) => !oldSelected);
+    this.selected.update((oldSelected) => {
+      if (oldSelected) {
+        this.productRemoved.emit(this.product());
+      } else {
+        this.productAdded.emit(this.product());
+      }
+      return !oldSelected;
+    });
   }
 }
