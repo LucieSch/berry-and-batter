@@ -11,11 +11,18 @@ describe('ComponentView', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(ComponentView);
+    fixture.componentRef.setInput('selectedTier', undefined);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('does not render products when no tier is selected', () => {
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.product-list')).toBeNull();
   });
 });
