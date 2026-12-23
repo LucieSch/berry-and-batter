@@ -15,7 +15,7 @@
   </div>
 </div>
 <div class="product-list">
-  @for (product of displayedProducts(); track $index) {
+  @for (product of displayedProducts(); track product) {
     <app-component-card
       [product]="product"
       (productAdded)="cakeService.addProductToTier(selectedTier()!, $event)"
