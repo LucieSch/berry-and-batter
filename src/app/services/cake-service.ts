@@ -36,10 +36,13 @@ export class CakeService {
   /**
    * A computed signal that returns the current cake being built. It will be updated whenever the cake is modified.
    */
-  readonly cakeView = computed(() => {
-    this._cakeRevision();
-    return this._currentCake();
-  });
+  readonly cakeView = computed(
+    () => {
+      this._cakeRevision();
+      return this._currentCake();
+    },
+    { equal: () => false },
+  );
 
   public createCake(name: string, description: string, tier: CakeTier) {
     const cake = this._factory.createCake();
@@ -73,8 +76,7 @@ export class CakeService {
   public addProductToTier(tier: CakeTier, product: Product) {
     switch (product.eClass().getClassifierId()) {
       case CakeBakingPackage.SPONGE:
-        if (tier.getSponge().size() <= 1) return;
-        tier.getSponge().remove(product as Sponge);
+        tier.getSponge().add(this.copyProduct(product as Sponge));
         break;
       case CakeBakingPackage.FILLING:
         tier.getFilling().add(this.copyProduct(product as Filling));
@@ -92,7 +94,8 @@ export class CakeService {
   public removeProductFromTier(tier: CakeTier, product: Product) {
     switch (product.eClass().getClassifierId()) {
       case CakeBakingPackage.SPONGE:
-        tier.getSponge().add(this.copyProduct(product as Sponge));
+        if (tier.getSponge().size() <= 1) return;
+        tier.getSponge().remove(product as Sponge);
         break;
       case CakeBakingPackage.FILLING:
         tier.getFilling().remove(product as Filling);

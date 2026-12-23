@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, OnInit, output } from '@angular/core';
 import { CakeService } from '../../../services/cake-service';
 import { BakeryService } from '../../../services/bakery-service';
 import { TierConfigurationView } from './tier-configuration-view/tier-configuration-view';
@@ -13,7 +13,7 @@ import { CakeTier } from '../../../..';
   styleUrl: './tier-configurator.css',
   templateUrl: './tier-configurator.html',
 })
-export class TierConfigurator {
+export class TierConfigurator implements OnInit {
   private _bakeryService = inject(BakeryService);
   private _cakeService = inject(CakeService);
   cake = this._cakeService.cakeView;
@@ -21,7 +21,7 @@ export class TierConfigurator {
 
   tierSelected = output<CakeTier>();
 
-  constructor() {
+  ngOnInit(): void {
     if (!this.cake()) {
       const sponge = this._cakeService.copyProduct(this._bakeryService.sponges()[0]);
       const tier = this._cakeService.createCakeTier('Tier no. 1', '', sponge);

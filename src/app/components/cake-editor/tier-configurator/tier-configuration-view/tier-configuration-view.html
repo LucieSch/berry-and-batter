@@ -1,30 +1,31 @@
+@let view = tierView();
 <div [class.selected]="selected()">
   <div class="header">
-    <p>{{ tier().getName() }}</p>
+    <p>{{ view.name }}</p>
     <button (click)="deleteTier($event)"><ng-icon name="lucideTrash"></ng-icon></button>
   </div>
-  @for (sponge of tier().getSponge(); track $index) {
+  @for (sponge of view.sponges; track sponge) {
     <div>
       <span>S</span>
       <span>{{ sponge.getName() }}</span>
     </div>
   }
-  @for (filling of tier().getFilling(); track $index) {
+  @for (filling of view.fillings; track filling) {
     <div>
       <span>F</span>
       <span>{{ filling.getName() }}</span>
     </div>
   }
-  @for (decoration of tier().getDecoration(); track $index) {
+  @for (decoration of view.decorations; track decoration) {
     <div>
       <span>D</span>
       <span>{{ decoration.getName() }}</span>
     </div>
   }
-  @if (tier().getCover()) {
+  @if (view.cover) {
     <div>
       <span>C</span>
-      <span>{{ tier().getCover().getName() }}</span>
+      <span>{{ view.cover.getName() }}</span>
     </div>
   }
 </div>
