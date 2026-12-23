@@ -22,6 +22,7 @@ export class CakeService {
    * The cake that's currently being built.
    */
   private readonly _currentCake = signal<Cake | null>(null);
+  private readonly _productOrigins = new WeakMap<Product, Product>();
 
   /**
    * An internal signal that increments whenever the current cake is modified.
@@ -95,19 +96,50 @@ export class CakeService {
     switch (product.eClass().getClassifierId()) {
       case CakeBakingPackage.SPONGE:
         if (tier.getSponge().size() <= 1) return;
-        tier.getSponge().remove(product as Sponge);
+        this.removeMatchingProduct(tier.getSponge().elements(), product, (sponge) =>
+          tier.getSponge().remove(sponge),
+        );
         break;
       case CakeBakingPackage.FILLING:
-        tier.getFilling().remove(product as Filling);
+        this.removeMatchingProduct(tier.getFilling().elements(), product, (filling) =>
+          tier.getFilling().remove(filling),
+        );
         break;
       case CakeBakingPackage.COVER:
-        tier.eUnset(CakeBakingPackage.CAKE_TIER__COVER);
+        if (this.sameProduct(tier.getCover(), product)) {
+          tier.eUnset(CakeBakingPackage.CAKE_TIER__COVER);
+        }
         break;
       case CakeBakingPackage.DECORATION:
-        tier.getDecoration().remove(product as Decoration);
+        this.removeMatchingProduct(tier.getDecoration().elements(), product, (decoration) =>
+          tier.getDecoration().remove(decoration),
+        );
         break;
     }
     this.notifyCakeChanged();
+  }
+
+  public doesTierContainProduct(tier: CakeTier, product: Product) {
+    switch (product.eClass().getClassifierId()) {
+      case CakeBakingPackage.SPONGE:
+        return tier
+          .getSponge()
+          .elements()
+          .some((sponge) => this.sameProduct(sponge, product));
+      case CakeBakingPackage.FILLING:
+        return tier
+          .getFilling()
+          .elements()
+          .some((filling) => this.sameProduct(filling, product));
+      case CakeBakingPackage.COVER:
+        return this.sameProduct(tier.getCover(), product);
+      case CakeBakingPackage.DECORATION:
+        return tier
+          .getDecoration()
+          .elements()
+          .some((decoration) => this.sameProduct(decoration, product));
+    }
+    return false;
   }
 
   /**
@@ -160,7 +192,30 @@ export class CakeService {
     if (source.eClass().getClassifierId() === CakeBakingPackage.SPONGE) {
       (copy as unknown as Sponge).setDiameter((source as unknown as Sponge).getDiameter());
     }
+    this._productOrigins.set(copy, this.getProductOrigin(source));
     return copy;
+  }
+
+  private getProductOrigin(product: Product): Product {
+    return this._productOrigins.get(product) ?? product;
+  }
+
+  private sameProduct(tierProduct: Product | undefined, selectedProduct: Product): boolean {
+    return (
+      tierProduct !== undefined &&
+      this.getProductOrigin(tierProduct) === this.getProductOrigin(selectedProduct)
+    );
+  }
+
+  private removeMatchingProduct<T extends Product>(
+    tierProducts: T[],
+    selectedProduct: Product,
+    remove: (product: T) => void,
+  ) {
+    const tierProduct =
+      tierProducts.find((candidate) => candidate === selectedProduct) ??
+      tierProducts.find((candidate) => this.sameProduct(candidate, selectedProduct));
+    if (tierProduct) remove(tierProduct);
   }
 
   private notifyCakeChanged() {

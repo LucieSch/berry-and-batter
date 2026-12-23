@@ -1,6 +1,6 @@
 <div (click)="cardClicked()">
   <p>{{ product().getName() }}</p>
-  @if (selected()) {
+  @if (selectedByInput()) {
     <div class="product-caption">
       <ng-icon name="lucideCheck"></ng-icon>
       <p>Added to tier</p>

@@ -14,12 +14,15 @@
     </button>
   </div>
 </div>
-<div class="product-list">
-  @for (product of displayedProducts(); track product) {
-    <app-component-card
-      [product]="product"
-      (productAdded)="cakeService.addProductToTier(selectedTier()!, $event)"
-      (productRemoved)="cakeService.removeProductFromTier(selectedTier()!, $event)"
-    />
-  }
-</div>
+@if (selectedTier(); as tier) {
+  <div class="product-list">
+    @for (product of displayedProducts(); track product) {
+      <app-component-card
+        [product]="product"
+        [selectedByInput]="cakeService.doesTierContainProduct(tier, product)"
+        (productAdded)="cakeService.addProductToTier(tier, $event)"
+        (productRemoved)="cakeService.removeProductFromTier(tier, $event)"
+      />
+    }
+  </div>
+}
