@@ -9,7 +9,7 @@
     height="300"
     class="sceneView"
   >
-    @for (element of scene().elements; track element) {
+    @for (element of scene().elements; track $index) {
       <image
         [attr.href]="element.assetUrl"
         [attr.x]="element.x"
