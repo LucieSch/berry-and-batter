@@ -1,1 +1,24 @@
-<p>cake-preview works!</p>
+<div class="cake-preview">
+  <div class="header">
+    <span>YOUR CANVAS</span>
+    <span>Live preview</span>
+  </div>
+  <svg
+    [attr.viewBox]="'0 0 ' + scene().width + ' ' + scene().height"
+    width="500"
+    height="300"
+    class="sceneView"
+  >
+    @for (element of scene().elements; track element) {
+      <image
+        [attr.href]="element.assetUrl"
+        [attr.x]="element.x"
+        [attr.y]="element.y"
+        [attr.width]="element.width"
+        [attr.height]="element.height"
+        preserveAspectRatio="none"
+      />
+    }
+  </svg>
+  <span class="caption">A sweet little preview of your big idea.</span>
+</div>
