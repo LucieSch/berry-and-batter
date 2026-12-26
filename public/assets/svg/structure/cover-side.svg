@@ -8,7 +8,7 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <rect
-     style="fill:#e3dbd7;fill-opacity:1;stroke-width:0.401884;stroke-linejoin:round"
+     style="fill:var(--side-color, #e3dbd7);fill-opacity:1;stroke-width:0.401884;stroke-linejoin:round"
      id="rect1"
      width="57.468365"
      height="27.997826"

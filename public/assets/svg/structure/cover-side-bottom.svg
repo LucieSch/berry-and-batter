@@ -8,7 +8,7 @@
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <ellipse
-     style="fill:#e3dbd7;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+     style="fill:var(--side-color, #e3dbd7);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
      id="ellipse1"
      cx="28.723123"
      cy="6.582384"

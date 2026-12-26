@@ -18,63 +18,63 @@
        id="g1"
        transform="translate(9.1367767,1.7504513)">
       <ellipse
-         style="fill:#e3c39e;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--top-color, #e3c39e);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path1"
          cx="129.65302"
          cy="87.646515"
          rx="28.723129"
          ry="6.5823841" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path10"
          cx="130.7227"
          cy="89.109489"
          rx="0.37781125"
          ry="0.26986521" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path11"
          cx="141.84114"
          cy="86.653709"
          rx="1.0794609"
          ry="0.29685172" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path12"
          cx="111.81259"
          cy="89.905388"
          rx="1.492825"
          ry="0.18660313" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path13"
          cx="122.44897"
          cy="92.256584"
          rx="0.93301564"
          ry="0.22392374" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path17"
          cx="145.53154"
          cy="88.019867"
          rx="1.3789012"
          ry="0.057454225" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path18"
          cx="117.83588"
          cy="87.474487"
          rx="1.2834405"
          ry="0.12032255" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path19"
          cx="114.30642"
          cy="88.998581"
          rx="1.2834405"
          ry="0.12032255" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path23"
          cx="144.54749"
          cy="90.041367"

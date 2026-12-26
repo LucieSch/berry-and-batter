@@ -17,21 +17,21 @@
     <g
        id="g1">
       <rect
-         style="fill:#c99e70;fill-opacity:1;stroke:none;stroke-width:0.498448;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--side-color, #c99e70);fill-opacity:1;stroke:none;stroke-width:0.498448;stroke-linejoin:round;stroke-opacity:1"
          id="rect4"
          width="57.420162"
          height="10.766281"
          x="100.91252"
          y="87.924614" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path15"
          cx="104.98292"
          cy="93.892014"
          rx="0.26124439"
          ry="0.298565" />
       <ellipse
-         style="fill:#b9875c;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+         style="fill:var(--detail-color, #b9875c);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
          id="path16"
          cx="154.95404"
          cy="93.650375"

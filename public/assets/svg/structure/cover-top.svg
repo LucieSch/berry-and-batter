@@ -15,7 +15,7 @@
      id="layer1"
      transform="translate(-102.92292,-43.127083)">
     <ellipse
-       style="fill:#ece4e0;fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
+       style="fill:var(--top-color, #ece4e0);fill-opacity:1;stroke:none;stroke-width:0.397999;stroke-linejoin:round;stroke-opacity:1"
        id="path1"
        cx="131.64604"
        cy="49.709469"
