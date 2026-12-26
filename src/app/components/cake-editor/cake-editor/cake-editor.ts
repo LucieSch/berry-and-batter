@@ -1,8 +1,9 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ComponentView } from '../component-view/component-view';
 import { CakePreview } from '../cake-preview/cake-preview';
 import { TierConfigurator } from '../tier-configurator/tier-configurator';
 import { CakeTier } from '../../../..';
+import { CakeService } from '../../../services/cake-service';
 
 @Component({
   imports: [ComponentView, CakePreview, TierConfigurator],
@@ -11,7 +12,16 @@ import { CakeTier } from '../../../..';
   templateUrl: './cake-editor.html',
 })
 export class CakeEditor {
+  cakeService = inject(CakeService);
   selectedTier = signal<CakeTier | undefined>(undefined);
+
+  cakeDetails = computed(() => {
+    const cake = this.cakeService.cakeView();
+    if (!cake) return '';
+
+    const numOfTiers = cake?.getCaketiers().elements().length;
+    return `${numOfTiers} tier${numOfTiers > 1 ? 's' : ''}`;
+  });
 
   updateSelectedTier(tier: CakeTier) {
     this.selectedTier.set(tier);

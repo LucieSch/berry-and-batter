@@ -11,9 +11,9 @@
 <div class="cake-name-container">
   <div>
     <p>CAKE NAME</p>
-    <input type="text" placeholder="New Cake" />
+    <input type="text" placeholder="New Cake" [value]="cakeService.cakeView()?.getName()" />
   </div>
-  <p>2 tiers · 16 servings · 60 minutes</p>
+  <p>{{ cakeDetails() }}</p>
 </div>
 <div class="cake-editor">
   <app-component-view [selectedTier]="selectedTier()" />
