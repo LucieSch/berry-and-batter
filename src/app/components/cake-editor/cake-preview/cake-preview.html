@@ -10,13 +10,16 @@
     class="sceneView"
   >
     @for (element of scene().elements; track $index) {
-      <image
-        [attr.href]="element.assetUrl"
-        [attr.x]="element.x"
-        [attr.y]="element.y"
-        [attr.width]="element.width"
-        [attr.height]="element.height"
-        preserveAspectRatio="none"
+      <g
+        appSvgRenderer
+        [assetUrl]="element.assetUrl"
+        [x]="element.x"
+        [y]="element.y"
+        [width]="element.width"
+        [height]="element.height"
+        [topColor]="element.colors.top"
+        [sideColor]="element.colors.side"
+        [detailColor]="element.colors.detail"
       />
     }
   </svg>

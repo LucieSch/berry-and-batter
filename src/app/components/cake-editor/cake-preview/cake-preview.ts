@@ -1,10 +1,10 @@
-import { Component, computed, effect, inject, OnChanges, OnInit } from '@angular/core';
-import { CakeRenderScene } from '../../../models/cake-rendering';
+import { Component, computed, inject } from '@angular/core';
 import { CakeRenderingService } from '../../../services/cake-rendering-service';
 import { CakeService } from '../../../services/cake-service';
+import { SvgRenderer } from './svg-renderer/svg-renderer';
 
 @Component({
-  imports: [],
+  imports: [SvgRenderer],
   selector: 'app-cake-preview',
   styleUrl: './cake-preview.css',
   templateUrl: './cake-preview.html',
