@@ -1,13 +1,15 @@
 <p>Your cake layers</p>
 <p>Build from the bottom up.</p>
 
-@for (tier of cake()?.getCaketiers(); track tier; let i = $index) {
-  <app-tier-configuration-view
-    [tier]="tier"
-    [selected]="selectedTier === tier"
-    (click)="select(tier)"
-    (deleted)="deleteTier(tier)"
-  />
-}
+<div class="tier-list">
+  @for (tier of cake()?.getCaketiers(); track tier; let i = $index) {
+    <app-tier-configuration-view
+      [tier]="tier"
+      [selected]="selectedTier === tier"
+      (click)="select(tier)"
+      (deleted)="deleteTier(tier)"
+    />
+  }
+</div>
 
 <button (click)="addTier()"><ng-icon name="lucidePlus"></ng-icon>Add tier</button>

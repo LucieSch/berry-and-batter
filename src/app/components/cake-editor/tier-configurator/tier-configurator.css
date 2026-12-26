@@ -1,0 +1,68 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 304px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-16);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  overflow: hidden;
+  min-height: 0;
+}
+
+:host > p {
+  margin: 0;
+}
+
+:host > p:nth-of-type(1) {
+  font-family: var(--family-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+:host > p:nth-of-type(2) {
+  margin-top: 4px;
+  margin-bottom: var(--spacing-16);
+  color: var(--text-secondary);
+  font-size: var(--typography-12);
+}
+
+:host {
+  padding-right: 15px;
+}
+
+.tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-right: -16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.tier-list app-tier-configuration-view {
+  flex: 0 0 auto;
+}
+
+:host button {
+  flex: 0 0 44px;
+  width: 100%;
+  height: 44px;
+  margin-top: var(--spacing-12);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--spacing-16);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: var(--font-button);
+  cursor: pointer;
+}

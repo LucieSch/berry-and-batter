@@ -1,7 +1,49 @@
+:host {
+  display: block;
+}
+
+:host > div {
+  width: 272px;
+  height: auto;
+  box-sizing: border-box;
+  padding: var(--spacing-12);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--background-canvas);
+}
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.header p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--typography-13);
+  font-weight: 500;
+}
+
+.selected .header p {
+  color: var(--action-primary);
+}
+
+.header button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.header button ng-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  margin: auto;
 }
 
 .tier-component {
@@ -10,6 +52,26 @@
   justify-content: flex-start;
 }
 
+:host > div > div:not(.header) {
+  display: flex;
+  align-items: center;
+  width: 248px;
+  height: 36px;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 0 10px;
+  gap: 6px;
+  border-radius: var(--radius-card);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-size: var(--typography-12);
+}
+
+:host > div > div:not(.header) span:first-child {
+  color: var(--action-primary);
+}
+
 .selected {
-  background-color: lightgray;
+  border-color: var(--accent-pink) !important;
+  background: var(--surface-selected) !important;
 }
