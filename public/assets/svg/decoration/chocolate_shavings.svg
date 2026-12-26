@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <title>Chocolate shavings</title>
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b3828"/><stop offset=".5" stop-color="#3b211b"/><stop offset="1" stop-color="#241512"/></linearGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a96c45"/><stop offset=".55" stop-color="#75452f"/><stop offset="1" stop-color="#4a2b21"/></linearGradient>
+  </defs>
+  <!-- thin, crisp curls and broken flakes -->
+  <g stroke-linejoin="round">
+    <path d="M24 153 L83 49 Q91 35 99 43 L68 115 L116 83 Q127 76 130 87 L65 159 Q52 173 24 153Z" fill="url(#dark)" stroke="#2b1915" stroke-width="2"/>
+    <path d="M94 181 L139 62 Q145 45 153 51 L132 126 L177 89 Q188 80 192 92 L132 173 Q117 192 94 181Z" fill="url(#milk)" stroke="#4a2b21" stroke-width="2"/>
+    <path d="M174 160 L214 30 Q219 15 227 24 L211 103 L257 66 Q269 58 273 71 L216 151 Q198 171 174 160Z" fill="url(#dark)" stroke="#2b1915" stroke-width="2"/>
+    <path d="M46 83 L78 27 L89 34 L68 78Z" fill="#8b5237" stroke="#4b2b20" stroke-width="1.5"/>
+    <path d="M148 44 L171 15 L180 22 L165 49Z" fill="#b27a50" stroke="#68412e" stroke-width="1.5"/>
+    <path d="M235 190 L275 126 L286 132 L258 181Z" fill="#8c5639" stroke="#4b2b20" stroke-width="1.5"/>
+    <path d="M15 197 L50 175 L59 183 L30 208Z" fill="#68402e" stroke="#3b241d" stroke-width="1.5"/>
+  </g>
+  <!-- razor-thin cut edges -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M29 151 L88 47 M100 178 L145 57 M180 157 L220 28" stroke="#c18a61" stroke-width="2.2" opacity=".8"/>
+    <path d="M41 151 Q54 160 65 151 M111 171 Q122 180 135 164 M193 151 Q205 160 217 145" stroke="#d0a078" stroke-width="1.5" opacity=".65"/>
+  </g>
+</svg>
