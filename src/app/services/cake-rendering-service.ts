@@ -1,6 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Cake } from '../..';
 import { CakeRenderElement, CakeRenderScene } from '../models/cake-rendering';
+import { CAKE_COLORS } from '../data/rendering/cake-colors';
+
+type SpongeName = keyof typeof CAKE_COLORS.sponge;
+type FillingName = keyof typeof CAKE_COLORS.filling;
+type CoverName = keyof typeof CAKE_COLORS.cover;
 
 @Injectable({
   providedIn: 'root',
@@ -42,10 +47,14 @@ export class CakeRenderingService {
         fillingsPerSponge[spongeIndex]++;
       }
 
+      let fillingOffset = 0; // variable for tracking filling colors
       for (let index = 0; index < sponges.length; index++) {
+        const spongeName = sponges[index].getName() as SpongeName;
+        const spongeColors = CAKE_COLORS['sponge'][spongeName];
         const spongeTopY =
           topSpongeCenterY - spongeTopHeight / 2 + (sponges.length - index - 1) * spongeLayerHeight;
         const spongeSideY = spongeTopY + spongeTopHeight / 2;
+
         const spongeSide: CakeRenderElement = {
           type: 'sponge-side',
           x: centerX - spongeWidth / 2,
@@ -53,6 +62,7 @@ export class CakeRenderingService {
           width: spongeWidth,
           height: spongeSideBodyHeight,
           assetUrl: 'assets/svg/structure/sponge-side.svg',
+          colors: spongeColors,
         };
         const spongeBottom: CakeRenderElement = {
           type: 'sponge-side',
@@ -61,6 +71,7 @@ export class CakeRenderingService {
           width: spongeWidth,
           height: spongeBottomHeight,
           assetUrl: 'assets/svg/structure/sponge-side-bottom.svg',
+          colors: spongeColors,
         };
         const spongeTop: CakeRenderElement = {
           type: 'sponge-top',
@@ -69,9 +80,14 @@ export class CakeRenderingService {
           width: spongeWidth,
           height: spongeTopHeight,
           assetUrl: 'assets/svg/structure/sponge-top.svg',
+          colors: spongeColors,
         };
         scene.elements.push(spongeSide, spongeBottom, spongeTop);
+
         for (let fillingIndex = 0; fillingIndex < fillingsPerSponge[index]; fillingIndex++) {
+          const fillingName = fillings[fillingOffset].getName() as FillingName;
+          const fillingColors = CAKE_COLORS['filling'][fillingName];
+
           scene.elements.push({
             type: 'filling',
             x: centerX - spongeWidth / 2,
@@ -79,12 +95,19 @@ export class CakeRenderingService {
             width: spongeWidth,
             height: fillingHeight,
             assetUrl: 'assets/svg/structure/filling.svg',
+            colors: fillingColors,
           });
+
+          fillingOffset++;
         }
       }
 
-      if (tier.getCover()) {
+      const cover = tier.getCover();
+      if (cover) {
+        const coverName = cover.getName() as CoverName;
+        const coverColors = CAKE_COLORS['cover'][coverName];
         const coverSideBodyHeight = tierHeight - coverSideBottomHeight / 2;
+
         scene.elements.push({
           type: 'cover-side',
           x: coverX,
@@ -92,6 +115,7 @@ export class CakeRenderingService {
           width: coverWidth,
           height: coverSideBodyHeight,
           assetUrl: 'assets/svg/structure/cover-side.svg',
+          colors: coverColors,
         });
         scene.elements.push({
           type: 'cover-side',
@@ -100,6 +124,7 @@ export class CakeRenderingService {
           width: coverWidth,
           height: coverSideBottomHeight,
           assetUrl: 'assets/svg/structure/cover-side-bottom.svg',
+          colors: coverColors,
         });
         scene.elements.push({
           type: 'cover-top',
@@ -108,6 +133,7 @@ export class CakeRenderingService {
           width: coverWidth,
           height: spongeTopHeight,
           assetUrl: 'assets/svg/structure/cover-top.svg',
+          colors: coverColors,
         });
       }
 
