@@ -5,10 +5,17 @@ export interface CakeRenderElement {
   width: number;
   height: number;
   assetUrl: string;
+  colors: CakeMaterialColors;
 }
 
 export interface CakeRenderScene {
   width: number;
   height: number;
   elements: CakeRenderElement[];
+}
+
+export interface CakeMaterialColors {
+  top: string;
+  side: string;
+  detail: string;
 }
