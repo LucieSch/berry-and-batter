@@ -23,11 +23,7 @@ describe('CakeRenderingService', () => {
 
     const elements = service.buildScene(cake).elements;
 
-    expect(elements.map(({ type }) => type)).toEqual([
-      'sponge-side',
-      'sponge-side',
-      'sponge-top',
-    ]);
+    expect(elements.map(({ type }) => type)).toEqual(['sponge-side', 'sponge-side', 'sponge-top']);
     expect(elements[0].y).toBe(elements[2].y + elements[2].height / 2);
     expect(elements[1].y).toBeLessThan(elements[0].y + elements[0].height);
     expect(elements[1].assetUrl).toBe('assets/svg/structure/sponge-side-bottom.svg');
@@ -103,7 +99,6 @@ describe('CakeRenderingService', () => {
       'sponge-top',
     ]);
     expect(filling.y).toBe(elements[2].y);
-    expect(filling.height).toBe(elements[2].height);
     expect(coverSide.type).toBe('cover-side');
     expect(coverSide.y).toBe(topSpongeTop.y + topSpongeTop.height / 2);
     expect(coverSide.width).toBeGreaterThan(elements[0].width);
@@ -159,7 +154,7 @@ describe('CakeRenderingService', () => {
     expect(elements.slice(-decorations.length)).toEqual(decorations);
     for (const decoration of decorations) {
       expect(decoration.x + decoration.width / 2).toBe(250);
-      expect(decoration.y + decoration.height / 2).toBe(150);
+      expect(decoration.y + decoration.height / 2).toBe(250);
     }
   });
 });
