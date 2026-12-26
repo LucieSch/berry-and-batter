@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Cake, CakeTier, Decoration, Filling, Sponge } from '../..';
+import { Cake, CakeTier, Filling, Sponge } from '../..';
 import { CakeRenderElement, CakeRenderScene } from '../models/cake-rendering';
 import { CAKE_COLORS } from '../data/rendering/cake-colors';
 
@@ -14,7 +14,7 @@ export class CakeRenderingService {
   public buildScene(cake: Cake | null): CakeRenderScene {
     const scene: CakeRenderScene = {
       width: 500,
-      height: 300,
+      height: 500,
       elements: [],
     };
     if (!cake) return scene;
@@ -31,7 +31,7 @@ export class CakeRenderingService {
     const centerX = 250;
     const coverWidth = spongeWidth + 10;
     const coverX = centerX - coverWidth / 2;
-    let tierBottomY = 250;
+    let tierBottomY = 450;
 
     for (const tier of tiers) {
       const sponges = tier.getSponge().elements();
@@ -66,7 +66,7 @@ export class CakeRenderingService {
         spongeTopHeight,
       );
 
-      tierBottomY = topSpongeCenterY;
+      tierBottomY = topSpongeCenterY + spongeTopHeight / 2;
     }
 
     this.buildDecorations(scene, tiers);
