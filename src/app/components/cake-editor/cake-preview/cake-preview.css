@@ -1,13 +1,59 @@
+:host {
+  display: block;
+  width: 552px;
+  height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--surface-default);
+  overflow: hidden;
+}
+
+.cake-preview {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 24px;
+}
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.scene-view {
-  width: 100%;
-  height: auto;
+.header span {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.header span:last-child {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-selected);
+  color: var(--brand-strawberry);
+  text-transform: capitalize;
+}
+
+.sceneView {
+  position: absolute;
+  left: 24px;
+  bottom: 52px;
+  width: calc(100% - 48px);
+  height: 530px;
   display: block;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: var(--typography-12);
 }
 
 .decoration-selection {
