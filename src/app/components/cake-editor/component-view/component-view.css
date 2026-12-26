@@ -1,23 +1,84 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-16);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+:host > p {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+:host > p:nth-of-type(1) {
+  margin-bottom: 8px;
+  font-family: var(--family-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+:host > p:nth-of-type(2) {
+  margin-bottom: var(--spacing-16);
+  color: var(--text-secondary);
+  font-size: var(--typography-12);
+  line-height: 1.45;
+}
+
 .product-list {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--spacing-12);
+  width: calc(100% + 16px);
+  margin-right: -16px;
+  align-content: start;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .tab-group {
   display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 216px;
+  margin-bottom: var(--spacing-12);
+}
+
+.tab-group > div {
+  display: contents;
 }
 
 .tab-group button {
-  background: transparent;
-  border: none;
+  width: 102px;
+  height: 32px;
+  padding: 0 var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  color: var(--text-secondary);
+  font: var(--font-label);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .tab-group button:hover {
-  background-color: gray;
+  background: var(--surface-selected);
 }
 
 .tab-group button.active {
-  background-color: black;
-  color: white;
+  background: var(--action-primary);
+  color: var(--surface-default);
 }
