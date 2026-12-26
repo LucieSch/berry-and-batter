@@ -1,16 +1,111 @@
+:host {
+  display: block;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 32px;
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font-family: var(--family-body);
+  overflow: hidden;
+}
+
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1152px;
+  margin: 0 auto 24px;
+  min-height: 54px;
+}
+
+.header h2 {
+  margin: 0;
+  font-family: var(--family-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.header p {
+  margin: 2px 0 0;
+  font-size: var(--typography-14);
+  color: var(--text-secondary);
+}
+
+.header > div:last-child {
+  display: flex;
+  gap: var(--spacing-12);
+}
+
+.header button {
+  height: 44px;
+  padding: 0 var(--spacing-16);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: var(--font-button);
+  cursor: pointer;
+}
+
+.header button:last-child {
+  border-color: var(--action-primary);
+  background: var(--action-primary);
+  color: var(--surface-default);
 }
 
 .cake-name-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  max-width: 1152px;
+  height: 76px;
+  box-sizing: border-box;
+  margin: 0 auto 24px;
+  padding: var(--spacing-12) 20px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--surface-default);
+}
+
+.cake-name-container > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cake-name-container p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--typography-12);
+}
+
+.cake-name-container > div p {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.cake-name-container input {
+  width: 320px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--family-display);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .cake-editor {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 250px 552px 304px;
+  gap: 24px;
+  height: calc(100vh - 266px);
+  min-height: 0;
+  max-width: 1154px;
+  margin: 0 auto;
+  align-items: stretch;
 }
