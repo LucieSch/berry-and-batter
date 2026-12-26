@@ -127,4 +127,39 @@ describe('CakeRenderingService', () => {
     expect(coverTop.height).toBe(topSpongeTop.height);
     expect(coverTop.assetUrl).toBe('assets/svg/structure/cover-top.svg');
   });
+
+  it('renders known decorations centered above the cake elements', () => {
+    const factory = CakeBakingFactory.eINSTANCE;
+    const cake = factory.createCake();
+    const tier = factory.createCakeTier();
+    tier.getSponge().add(factory.createSponge());
+
+    const decorationNames = [
+      'Chocolate Shavings',
+      'Fresh Strawberries',
+      'Fresh Raspberries',
+      'Fondant Flowers',
+    ];
+    for (const name of decorationNames) {
+      const decoration = factory.createDecoration();
+      decoration.setName(name);
+      tier.getDecoration().add(decoration);
+    }
+    cake.getCaketiers().add(tier);
+
+    const elements = service.buildScene(cake).elements;
+    const decorations = elements.filter((element) => element.type === 'decoration');
+
+    expect(decorations.map(({ assetUrl }) => assetUrl)).toEqual([
+      'assets/svg/decoration/chocolate_shavings.svg',
+      'assets/svg/decoration/strawberry.svg',
+      'assets/svg/decoration/raspberry.svg',
+      'assets/svg/decoration/fondant_flowers.svg',
+    ]);
+    expect(elements.slice(-decorations.length)).toEqual(decorations);
+    for (const decoration of decorations) {
+      expect(decoration.x + decoration.width / 2).toBe(250);
+      expect(decoration.y + decoration.height / 2).toBe(150);
+    }
+  });
 });
