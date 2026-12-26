@@ -1,1 +1,12 @@
-<p>svg-renderer works!</p>
+<svg
+  [attr.x]="x()"
+  [attr.y]="y()"
+  [attr.width]="width()"
+  [attr.height]="height()"
+  [attr.viewBox]="viewBox()"
+  preserveAspectRatio="none"
+  [style.--top-color]="topColor()"
+  [style.--side-color]="sideColor()"
+  [style.--detail-color]="detailColor()"
+  [innerHTML]="svgContent() | safeHtml"
+></svg>
