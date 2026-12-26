@@ -1,4 +1,4 @@
-<div (click)="cardClicked()">
+<div class="component-card" [class.selected]="selectedByInput()" (click)="cardClicked()">
   <p>{{ product().getName() }}</p>
   @if (selectedByInput()) {
     <div class="product-caption">
