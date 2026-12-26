@@ -8,19 +8,60 @@
     width="500"
     height="300"
     class="sceneView"
+    (pointermove)="moveDecoration($event)"
+    (pointerup)="endDecorationDrag($event)"
+    (pointercancel)="endDecorationDrag($event)"
   >
     @for (element of scene().elements; track $index) {
       <g
         appSvgRenderer
         [assetUrl]="element.assetUrl"
-        [x]="element.x"
-        [y]="element.y"
-        [width]="element.width"
-        [height]="element.height"
-        [topColor]="element.colors.top"
-        [sideColor]="element.colors.side"
-        [detailColor]="element.colors.detail"
+        [attr.transform]="elementRotation(element)"
+        [x]="elementBounds(element).x"
+        [y]="elementBounds(element).y"
+        [width]="elementBounds(element).width"
+        [height]="elementBounds(element).height"
+        [topColor]="elementColors(element)?.top ?? ''"
+        [sideColor]="elementColors(element)?.side ?? ''"
+        [detailColor]="elementColors(element)?.detail ?? ''"
+        [style.cursor]="element.type === 'decoration' ? 'grab' : null"
+        [style.touch-action]="element.type === 'decoration' ? 'none' : null"
+        (pointerdown)="startDecorationDrag($event, element)"
       />
+    }
+    @if (selectedDecorationElement(); as selectedElement) {
+      @let bounds = elementBounds(selectedElement);
+      <g [attr.transform]="elementRotation(selectedElement)">
+        <rect
+          class="decoration-selection"
+          [attr.x]="bounds.x"
+          [attr.y]="bounds.y"
+          [attr.width]="bounds.width"
+          [attr.height]="bounds.height"
+        />
+        <line
+          class="decoration-rotate-connector"
+          [attr.x1]="bounds.x + bounds.width / 2"
+          [attr.y1]="bounds.y"
+          [attr.x2]="bounds.x + bounds.width / 2"
+          [attr.y2]="bounds.y - 18"
+        />
+        <circle
+          class="decoration-transform-handle"
+          [attr.cx]="bounds.x + bounds.width / 2"
+          [attr.cy]="bounds.y - 18"
+          r="5"
+          (pointerdown)="startDecorationTransform($event, selectedElement.decoration, 'rotate')"
+        />
+        <rect
+          class="decoration-transform-handle decoration-resize-handle"
+          [attr.x]="bounds.x + bounds.width - 5"
+          [attr.y]="bounds.y + bounds.height - 5"
+          width="10"
+          height="10"
+          (pointerdown)="startDecorationTransform($event, selectedElement.decoration, 'resize')"
+        />
+      </g>
     }
   </svg>
   <span class="caption">A sweet little preview of your big idea.</span>

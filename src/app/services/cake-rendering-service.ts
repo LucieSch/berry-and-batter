@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Cake, CakeTier, Filling, Sponge } from '../..';
+import { Cake, CakeTier, Decoration, Filling, Sponge } from '../..';
 import { CakeRenderElement, CakeRenderScene } from '../models/cake-rendering';
 import { CAKE_COLORS } from '../data/rendering/cake-colors';
 
@@ -69,7 +69,51 @@ export class CakeRenderingService {
       tierBottomY = topSpongeCenterY;
     }
 
+    this.buildDecorations(scene, tiers);
+
     return scene;
+  }
+
+  private buildDecorations(scene: CakeRenderScene, tiers: CakeTier[]) {
+    const decorationAssets: Record<string, { assetUrl: string; width: number; height: number }> = {
+      'Chocolate Shavings': {
+        assetUrl: 'assets/svg/decoration/chocolate_shavings.svg',
+        width: 72,
+        height: 50,
+      },
+      'Fresh Strawberries': {
+        assetUrl: 'assets/svg/decoration/strawberry.svg',
+        width: 48,
+        height: 56,
+      },
+      'Fresh Raspberries': {
+        assetUrl: 'assets/svg/decoration/raspberry.svg',
+        width: 48,
+        height: 50,
+      },
+      'Fondant Flowers': {
+        assetUrl: 'assets/svg/decoration/fondant_flowers.svg',
+        width: 82,
+        height: 50,
+      },
+    };
+
+    for (const tier of tiers) {
+      for (const decoration of tier.getDecoration().elements()) {
+        const asset = decorationAssets[decoration.getName()];
+        if (!asset) continue;
+
+        scene.elements.push({
+          type: 'decoration',
+          decoration,
+          x: (scene.width - asset.width) / 2,
+          y: (scene.height - asset.height) / 2,
+          width: asset.width,
+          height: asset.height,
+          assetUrl: asset.assetUrl,
+        });
+      }
+    }
   }
 
   private buildSponges(

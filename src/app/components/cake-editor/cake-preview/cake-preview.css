@@ -9,3 +9,29 @@
   height: auto;
   display: block;
 }
+
+.decoration-selection {
+  fill: none;
+  stroke: #76558f;
+  stroke-dasharray: 4 3;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.decoration-rotate-connector {
+  stroke: #76558f;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.decoration-transform-handle {
+  fill: white;
+  stroke: #76558f;
+  stroke-width: 2;
+  cursor: grab;
+  touch-action: none;
+}
+
+.decoration-resize-handle {
+  cursor: nwse-resize;
+}
