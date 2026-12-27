@@ -3,7 +3,7 @@
   height: 100vh;
   box-sizing: border-box;
   padding: 32px;
-  background: var(--surface-default);
+  background: transparent;
   color: var(--text-primary);
   font-family: var(--family-body);
   overflow: hidden;
