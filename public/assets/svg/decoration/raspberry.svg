@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250">
+  <title>Fresh raspberry</title>
+  <defs>
+    <radialGradient id="drupe" cx=".32" cy=".25" r=".8">
+      <stop stop-color="#f58b9b"/><stop offset=".58" stop-color="#df526f"/><stop offset="1" stop-color="#b93459"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#91a77a"/><stop offset="1" stop-color="#607b5c"/></linearGradient>
+  </defs>
+  <!-- berry silhouette -->
+  <path d="M120 45 C91 31 60 48 48 75 C24 91 28 124 43 145 C46 181 78 212 120 229 C162 212 194 181 197 145 C212 124 216 91 192 75 C180 48 149 31 120 45Z"
+        fill="#c83e61" stroke="#a93455" stroke-width="3.5"/>
+  <!-- tidy overlapping drupelets -->
+  <g fill="url(#drupe)" stroke="#b83a5c" stroke-width="1.5">
+    <circle cx="120" cy="62" r="20"/>
+    <circle cx="91" cy="75" r="20"/><circle cx="149" cy="75" r="20"/>
+    <circle cx="66" cy="103" r="20"/><circle cx="105" cy="104" r="21"/><circle cx="145" cy="104" r="21"/><circle cx="184" cy="103" r="20"/>
+    <circle cx="54" cy="139" r="19"/><circle cx="91" cy="143" r="21"/><circle cx="130" cy="144" r="21"/><circle cx="169" cy="143" r="21"/><circle cx="186" cy="139" r="18"/>
+    <circle cx="75" cy="177" r="19"/><circle cx="112" cy="183" r="21"/><circle cx="151" cy="177" r="19"/>
+    <circle cx="100" cy="207" r="17"/><circle cx="137" cy="207" r="17"/>
+  </g>
+  <!-- soft natural highlights, no visible seed marks -->
+  <g fill="#ffd0d0" opacity=".52">
+    <ellipse cx="84" cy="68" rx="5" ry="8" transform="rotate(35 84 68)"/>
+    <ellipse cx="139" cy="66" rx="5" ry="8" transform="rotate(35 139 66)"/>
+    <ellipse cx="98" cy="97" rx="5" ry="8" transform="rotate(35 98 97)"/>
+    <ellipse cx="157" cy="98" rx="5" ry="8" transform="rotate(35 157 98)"/>
+    <ellipse cx="80" cy="135" rx="5" ry="8" transform="rotate(35 80 135)"/>
+    <ellipse cx="143" cy="135" rx="5" ry="8" transform="rotate(35 143 135)"/>
+    <ellipse cx="105" cy="174" rx="5" ry="8" transform="rotate(35 105 174)"/>
+    <ellipse cx="145" cy="173" rx="5" ry="8" transform="rotate(35 145 173)"/>
+  </g>
+  <!-- tiny green crown -->
+  <g fill="url(#leaf)" stroke="#587354" stroke-width="2" stroke-linejoin="round">
+    <path d="M118 51 C99 44 88 34 82 22 C101 25 113 31 122 44Z"/>
+    <path d="M120 48 C115 30 119 15 129 5 C134 24 132 38 126 51Z"/>
+    <path d="M124 49 C140 34 155 30 171 32 C158 45 143 51 126 55Z"/>
+  </g>
+</svg>

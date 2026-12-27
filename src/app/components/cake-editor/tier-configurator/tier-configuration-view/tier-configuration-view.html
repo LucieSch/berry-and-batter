@@ -1,0 +1,31 @@
+@let view = tierView();
+<div [class.selected]="selected()">
+  <div class="header">
+    <p>{{ view.name }}</p>
+    <button (click)="deleteTier($event)"><ng-icon name="lucideTrash"></ng-icon></button>
+  </div>
+  @for (sponge of view.sponges; track sponge) {
+    <div>
+      <span>S</span>
+      <span>{{ sponge.getName() }}</span>
+    </div>
+  }
+  @for (filling of view.fillings; track filling) {
+    <div>
+      <span>F</span>
+      <span>{{ filling.getName() }}</span>
+    </div>
+  }
+  @for (decoration of view.decorations; track decoration) {
+    <div>
+      <span>D</span>
+      <span>{{ decoration.getName() }}</span>
+    </div>
+  }
+  @if (view.cover) {
+    <div>
+      <span>C</span>
+      <span>{{ view.cover.getName() }}</span>
+    </div>
+  }
+</div>

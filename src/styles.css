@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800&display=swap");
+
+:root {
+  /* Families */
+  --family-body: "Inter", sans-serif;
+  --family-display: "Nunito", sans-serif;
+
+  /* Semantic colors */
+  --brand-strawberry: #e96b83;
+  --action-primary: #b84261;
+  --accent-leaf: #a8c99a;
+  --accent-pink: #f8d5dc;
+  --background-canvas: #fff9f4;
+  --surface-default: #ffffff;
+  --surface-cream: #fff2e5;
+  --surface-selected: #fcecf0;
+  --text-primary: #51413f;
+  --text-secondary: #806c66;
+  --border-default: #f0e4dc;
+  --status-success: #47785a;
+
+  /* Primitive colors */
+  --color-strawberry: #e96b83;
+  --color-berry: #b84261;
+  --color-vanilla: #fff9f4;
+  --color-cream: #fff2e5;
+  --color-leaf: #a8c99a;
+  --color-soft-pink: #f8d5dc;
+  --color-cocoa: #51413f;
+  --color-secondary: #806c66;
+  --color-border: #f0e4dc;
+  --color-success: #47785a;
+
+  /* Typography sizes */
+  --typography-12: 12px;
+  --typography-13: 13px;
+  --typography-14: 14px;
+  --typography-20: 20px;
+  --typography-32: 32px;
+  --typography-28: 28px;
+
+  --line-height-body: 1.45;
+
+  --font-display: 800 var(--typography-32) / var(--line-height-body) var(--family-display);
+  --font-page: 700 var(--typography-28) / var(--line-height-body) var(--family-display);
+  --font-card: 700 18px / var(--line-height-body) var(--family-display);
+  --font-section: 700 var(--typography-20) / var(--line-height-body) var(--family-display);
+  --font-body: 400 var(--typography-14) / var(--line-height-body) var(--family-body);
+  --font-label: 500 var(--typography-13) / var(--line-height-body) var(--family-body);
+  --font-caption: 400 var(--typography-12) / var(--line-height-body) var(--family-body);
+  --font-button: 600 var(--typography-14) / var(--line-height-body) var(--family-body);
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+
+  /* Radius */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-control: var(--radius-12);
+  --radius-card: var(--radius-16);
+  --radius-feature: var(--radius-24);
+
+  /* Warm elevation */
+  --shadow-warm-none: none;
+  --shadow-warm-sm: 0 4px 16px rgb(81 65 63 / 5%);
+  --shadow-warm-md: 0 4px 16px rgb(81 65 63 / 5%);
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--background-canvas);
+  font-family: var(--family-body);
+  font-size: var(--typography-14);
+  line-height: var(--line-height-body);
+}

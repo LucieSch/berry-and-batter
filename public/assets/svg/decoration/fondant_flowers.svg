@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+  <title>Assorted fondant flowers</title>
+  <defs>
+    <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0e8"/><stop offset="1" stop-color="#eaa9ae"/></linearGradient>
+    <linearGradient id="lilac" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e5f2"/><stop offset="1" stop-color="#c5a5d2"/></linearGradient>
+    <linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b7"/><stop offset="1" stop-color="#e9bd67"/></linearGradient>
+  </defs>
+  <!-- five-petal soft fondant blossom -->
+  <g transform="translate(85 100)">
+    <g fill="url(#pink)" stroke="#d99a9d" stroke-width="2">
+      <ellipse cx="0" cy="-29" rx="18" ry="28"/>
+      <ellipse cx="28" cy="-9" rx="18" ry="28" transform="rotate(72 28 -9)"/>
+      <ellipse cx="17" cy="24" rx="18" ry="28" transform="rotate(144 17 24)"/>
+      <ellipse cx="-17" cy="24" rx="18" ry="28" transform="rotate(216 -17 24)"/>
+      <ellipse cx="-28" cy="-9" rx="18" ry="28" transform="rotate(288 -28 -9)"/>
+    </g>
+    <circle r="13" fill="#f6d58d" stroke="#d7ae6a" stroke-width="2"/>
+    <circle cx="-4" cy="-3" r="2" fill="#fff0c7"/><circle cx="4" cy="3" r="2" fill="#fff0c7"/>
+  </g>
+  <!-- ruffled lilac flower -->
+  <g transform="translate(190 113)">
+    <g fill="url(#lilac)" stroke="#ad8dbd" stroke-width="2">
+      <path d="M0 -43 C17 -42 23 -24 13 -10 C30 -20 47 -8 39 9 C31 26 13 22 5 12 C13 33 -3 47 -19 36 C-34 25 -25 9 -12 3 C-33 10 -45 -7 -34 -22 C-23 -37 -7 -27 -3 -12 C-10 -30 -5 -41 0 -43Z"/>
+    </g>
+    <circle r="12" fill="#f3d48c" stroke="#c8a86d" stroke-width="2"/>
+    <circle cx="-4" cy="-2" r="2" fill="#fff1c8"/><circle cx="4" cy="3" r="2" fill="#fff1c8"/>
+  </g>
+  <!-- small buttercream/fondant daisy -->
+  <g transform="translate(285 85)">
+    <g fill="url(#butter)" stroke="#d8ae5e" stroke-width="2">
+      <ellipse cx="0" cy="-23" rx="12" ry="21"/>
+      <ellipse cx="22" cy="-7" rx="12" ry="21" transform="rotate(72 22 -7)"/>
+      <ellipse cx="14" cy="19" rx="12" ry="21" transform="rotate(144 14 19)"/>
+      <ellipse cx="-14" cy="19" rx="12" ry="21" transform="rotate(216 -14 19)"/>
+      <ellipse cx="-22" cy="-7" rx="12" ry="21" transform="rotate(288 -22 -7)"/>
+    </g>
+    <circle r="9" fill="#e99a76" stroke="#c77d62" stroke-width="1.5"/>
+  </g>
+  <!-- two tiny leaves as separate edible accents -->
+  <g fill="#8fa47a" stroke="#6f8666" stroke-width="1.8">
+    <path d="M35 173 C55 146 78 151 82 155 C72 176 52 183 35 173Z"/>
+    <path d="M226 178 C243 151 265 155 270 160 C258 180 241 187 226 178Z"/>
+  </g>
+  <g fill="none" stroke="#c2c99e" stroke-width="1.5" stroke-linecap="round">
+    <path d="M39 171 Q59 163 77 157"/><path d="M230 176 Q248 166 265 162"/>
+  </g>
+</svg>

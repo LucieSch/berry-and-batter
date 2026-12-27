@@ -1,0 +1,22 @@
+<div class="header">
+  <div>
+    <h2>Cake Designer</h2>
+    <p>Layer your cake ideas into something lovely.</p>
+  </div>
+  <div>
+    <button>Save draft</button>
+    <button>Generate Recipe</button>
+  </div>
+</div>
+<div class="cake-name-container">
+  <div>
+    <p>CAKE NAME</p>
+    <input type="text" placeholder="New Cake" [value]="cakeService.cakeView()?.getName()" />
+  </div>
+  <p>{{ cakeDetails() }}</p>
+</div>
+<div class="cake-editor">
+  <app-component-view [selectedTier]="selectedTier()" />
+  <app-cake-preview />
+  <app-tier-configurator (tierSelected)="updateSelectedTier($event)" />
+</div>

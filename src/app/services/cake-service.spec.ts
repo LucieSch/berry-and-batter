@@ -45,6 +45,26 @@ describe('CakeService', () => {
     expect(tier.getSponge().elements()).toEqual([sponge]);
   });
 
+  it('recognizes a copied tier product as its source product', () => {
+    const sponge = factory.createSponge();
+    const tier = service.createCakeTier('Top tier', '', service.copyProduct(sponge));
+
+    expect(service.doesTierContainProduct(tier, sponge)).toBe(true);
+  });
+
+  it('removes the matching copy when a source product is deselected', () => {
+    const filling = factory.createFilling();
+    const tier = factory.createCakeTier();
+    service.addProductToTier(tier, filling);
+
+    expect(service.doesTierContainProduct(tier, filling)).toBe(true);
+
+    service.removeProductFromTier(tier, filling);
+
+    expect(tier.getFilling().size()).toBe(0);
+    expect(service.doesTierContainProduct(tier, filling)).toBe(false);
+  });
+
   it('adds and removes tiers and does not remove the last tier', () => {
     const firstTier = factory.createCakeTier();
     const secondTier = factory.createCakeTier();
@@ -73,7 +93,7 @@ describe('CakeService', () => {
     const tier = factory.createCakeTier();
     tier.getSponge().add(sponge);
 
-    service.addSpongeToTier(tier, sponge);
+    service.addProductToTier(tier, sponge);
 
     const copiedSponge = tier.getSponge().elements()[1];
     expect(copiedSponge).not.toBe(sponge);
@@ -83,11 +103,11 @@ describe('CakeService', () => {
     expect(copiedSponge.getProducedBy().elements()).toEqual([recipe]);
     expect(service.cakeRevision()).toBe(1);
 
-    service.removeSpongeFromTier(tier, copiedSponge);
+    service.removeProductFromTier(tier, copiedSponge);
     expect(tier.getSponge().elements()).toEqual([sponge]);
     expect(service.cakeRevision()).toBe(2);
 
-    service.removeSpongeFromTier(tier, sponge);
+    service.removeProductFromTier(tier, sponge);
     expect(tier.getSponge().elements()).toEqual([sponge]);
     expect(service.cakeRevision()).toBe(2);
   });
@@ -99,8 +119,8 @@ describe('CakeService', () => {
     const decoration = factory.createDecoration();
     decoration.setName('Sprinkles');
 
-    service.addFillingToTier(tier, filling);
-    service.addDecorationToTier(tier, decoration);
+    service.addProductToTier(tier, filling);
+    service.addProductToTier(tier, decoration);
 
     const copiedFilling = tier.getFilling().elements()[0];
     const copiedDecoration = tier.getDecoration().elements()[0];
@@ -110,8 +130,8 @@ describe('CakeService', () => {
     expect(copiedDecoration.getName()).toBe('Sprinkles');
     expect(service.cakeRevision()).toBe(2);
 
-    service.removeFillingFromTier(tier, copiedFilling);
-    service.removeDecorationFromTier(tier, copiedDecoration);
+    service.removeProductFromTier(tier, copiedFilling);
+    service.removeProductFromTier(tier, copiedDecoration);
     expect(tier.getFilling().size()).toBe(0);
     expect(tier.getDecoration().size()).toBe(0);
     expect(service.cakeRevision()).toBe(4);
@@ -122,13 +142,13 @@ describe('CakeService', () => {
     const cover = factory.createCover();
     cover.setName('White chocolate');
 
-    service.addCoverToTier(tier, cover);
+    service.addProductToTier(tier, cover);
 
     expect(tier.getCover()).not.toBe(cover);
     expect(tier.getCover().getName()).toBe('White chocolate');
     expect(service.cakeRevision()).toBe(1);
 
-    service.removeCoverFromTier(tier);
+    service.removeProductFromTier(tier, cover);
     expect(tier.getCover()).toBeUndefined();
     expect(service.cakeRevision()).toBe(2);
   });

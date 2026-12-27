@@ -89,6 +89,14 @@ Use `CakeService` for cake-editor operations, including:
 revision signal that is updated when the cake is modified. Components should
 use these read values and call `CakeService` functions to perform changes.
 
+## Cake Preview Rendering
+
+`CakeRenderingService` reads the current cake and converts it into a
+`CakeRenderScene` for display. `CakePreview` renders that scene, while
+`SvgRenderer` loads each structure or decoration SVG asset. This rendering path
+is presentation logic; see [Cake rendering](../cake-editor/rendering.md) for
+the scene layout, asset mappings, colors, and decoration interactions.
+
 ## Service Usage Rule
 
 Frontend components should not directly call generated factory methods or

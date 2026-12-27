@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <title>Fresh strawberry</title>
+  <defs>
+    <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f27f79"/><stop offset=".48" stop-color="#dc5759"/><stop offset="1" stop-color="#b83e4a"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#8da77a"/><stop offset="1" stop-color="#58745a"/>
+    </linearGradient>
+  </defs>
+  <!-- fruit -->
+  <path d="M120 62 C91 42 39 48 24 91 C4 148 56 232 120 269 C184 232 236 148 216 91 C201 48 149 42 120 62Z"
+        fill="url(#berry)" stroke="#a83e49" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M53 91 C43 113 53 157 76 190 C88 207 99 220 110 229 C93 194 88 135 99 78 C80 72 62 77 53 91Z"
+        fill="#f69a8b" opacity=".42"/>
+  <!-- small, neat cream seeds -->
+  <g fill="#f8d49b">
+    <ellipse cx="57" cy="111" rx="3.1" ry="7" transform="rotate(-23 57 111)"/>
+    <ellipse cx="91" cy="127" rx="2.8" ry="6.5" transform="rotate(-12 91 127)"/>
+    <ellipse cx="150" cy="107" rx="2.8" ry="6.5" transform="rotate(18 150 107)"/>
+    <ellipse cx="183" cy="139" rx="3" ry="7" transform="rotate(28 183 139)"/>
+    <ellipse cx="76" cy="167" rx="2.8" ry="6.5" transform="rotate(-28 76 167)"/>
+    <ellipse cx="123" cy="163" rx="2.8" ry="6.5" transform="rotate(4 123 163)"/>
+    <ellipse cx="164" cy="185" rx="2.8" ry="6.5" transform="rotate(24 164 185)"/>
+    <ellipse cx="101" cy="207" rx="2.7" ry="6" transform="rotate(-25 101 207)"/>
+    <ellipse cx="128" cy="239" rx="2.5" ry="5.5" transform="rotate(2 128 239)"/>
+  </g>
+  <!-- compact leafy calyx: individual tapered sepals, not a starburst -->
+  <g stroke="#536f54" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M119 69 C100 54 84 47 67 43 C78 60 91 72 113 80Z" fill="url(#leaf)"/>
+    <path d="M119 69 C106 48 102 29 105 12 C118 28 126 45 127 69Z" fill="#78936d"/>
+    <path d="M121 70 C136 51 153 43 171 40 C160 58 145 71 126 81Z" fill="url(#leaf)"/>
+    <path d="M124 75 C147 68 169 72 187 84 C164 89 144 87 126 84Z" fill="#78936d"/>
+    <path d="M114 76 C94 79 77 91 65 106 C88 103 105 94 120 84Z" fill="#718b65"/>
+  </g>
+  <path d="M120 71 C118 56 115 39 109 24" fill="none" stroke="#a9bd8f" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+</svg>
