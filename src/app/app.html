@@ -1,27 +1,42 @@
 <div class="sidebar">
-  <h2>
-    <ng-icon name="lucideCake"></ng-icon>
-    <span>Berry & Batter</span>
-  </h2>
-  <span>YOUR BAKING STUDIO</span>
-  <a href="cake-editor">
-    <ng-icon name="lucideCake"></ng-icon>
-    <span>Cake Designer</span>
-  </a>
-  <a href="recipe-editor">
-    <ng-icon name="lucideBookOpen"></ng-icon>
-    <span>Recipe</span>
-  </a>
-  <a href="baking-simulation">
-    <ng-icon name="lucideMicrowave"></ng-icon>
-    <span>Baking Simulator</span>
-  </a>
+  <div class="brand">
+    <span class="brand-mark">
+      <ng-icon name="lucideCake"></ng-icon>
+    </span>
+    <span class="brand-name">Berry &amp; Batter</span>
+  </div>
+
+  <span class="studio-label">YOUR BAKING STUDIO</span>
+
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <a routerLink="/cake-editor" routerLinkActive="active">
+      <ng-icon name="lucideCake"></ng-icon>
+      <span>Cake Designer</span>
+    </a>
+    <a routerLink="/recipe-editor" routerLinkActive="active">
+      <ng-icon name="lucideBookOpen"></ng-icon>
+      <span>Recipe</span>
+    </a>
+    <a routerLink="/baking-simulation" routerLinkActive="active">
+      <ng-icon name="lucideMicrowave"></ng-icon>
+      <span>Baking Simulator</span>
+    </a>
+  </nav>
 
   <div class="inspiration-note">
     <span>A little inspiration</span>
-    <span>Every great cake starts with a sweet idea.</span>
-    <ng-icon name="lucideAstroid"></ng-icon>
+    <span>Every great cake starts<br />with a sweet idea.</span>
+    <ng-icon name="lucideSparkles"></ng-icon>
+  </div>
+
+  <div class="sidebar-footer">
+    <a class="help-link" href="/help">
+      <ng-icon name="lucideCircleHelp"></ng-icon>
+      <span>Help &amp; inspiration</span>
+    </a>
   </div>
 </div>
 
-<router-outlet />
+<main class="route-content">
+  <router-outlet />
+</main>
