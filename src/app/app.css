@@ -1,0 +1,13 @@
+.sidebar {
+  position: fixed;
+  height: 100%;
+}
+
+.sidebar a {
+  display: block;
+}
+
+.inspiration-note {
+  display: flex;
+  flex-direction: column;
+}
