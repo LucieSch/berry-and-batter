@@ -1,34 +1,34 @@
 # Berry & Batter Documentation Guide
 
-This folder contains documentation for the application architecture and model
-representation.
+This folder documents the application model, frontend services, cake editor,
+and cake preview rendering.
 
 ## Documentation
 
-- [Model representation](./model_representation/tmf.md) - explains the
-  TMF-generated TypeScript model, code generation, generated folders, factory
-  and package registration, custom extensions, and JSON serialization.
+### Model representation
+
+- [TMF model](./model_representation/tmf.md) explains the TypeScript Modelling
+  Framework-generated model, code generation, generated folders, factory and
+  package registration, custom extensions, and JSON serialization.
 - [Frontend services and model representation](./model_representation/frontend-services.md)
-  - explains how `BakeryService` and `CakeService` form the API between the
-  generated TMF model and frontend components, and how predefined component
-  data and local interface definitions fit into the model.
+  describes how `BakeryService` and `CakeService` expose the generated model to
+  the frontend, and how predefined component data and local interfaces fit
+  into that model.
 
-## Model Representation
+### Cake editor
 
-The `model_representation/` folder describes the application model and the
-ways the frontend interacts with it.
+- [Editor components](./cake-editor/components.md) describes the Angular
+  component tree, each component's responsibility, and how tier selection and
+  component changes flow through the editor.
+- [Cake rendering](./cake-editor/rendering.md) describes how a cake model
+  becomes a render scene and how the SVG assets, colors, and preview
+  interactions are applied.
 
-The `cakeBaking.ecore` meta model is represented as TypeScript code in
-`src/cakeBaking/` by the TypeScript Modelling Framework (TMF). The
-[TMF documentation](./model_representation/tmf.md) describes this generated
-representation, including its interfaces, generated behavior,
-implementations, factory, package registry, custom extension directory, and
-TJson serialization.
+## Where to start
 
-The [frontend service documentation](./model_representation/frontend-services.md)
-describes the application-level boundary around that generated model:
-`BakeryService` manages bakery-wide products and recipes, while `CakeService`
-manages the cake being edited. Frontend components are intended to read service
-signals and create or modify model objects through service functions. The
-folder also documents the predefined component data in `src/app/data/` and the
-interface definitions in `src/app/models/`.
+For the generated model, start with [TMF model](./model_representation/tmf.md).
+For the service boundary between that model and the UI, read [Frontend services
+and model representation](./model_representation/frontend-services.md). For
+the cake editor UI, read [Editor components](./cake-editor/components.md), then
+follow its link to [Cake rendering](./cake-editor/rendering.md) for the preview
+pipeline.
