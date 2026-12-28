@@ -55,9 +55,6 @@ export abstract class IngredientAmountGen extends EObjectImpl implements Ingredi
   }
 
   public setIngredient(newIngredient: Product): void {
-    const oldIngredient = this.ingredient;
-    if (oldIngredient) oldIngredient.setEContainer(undefined, undefined);
-    if (newIngredient) newIngredient.setEContainer(this, CakeBakingPackage.INGREDIENT_AMOUNT__INGREDIENT);
     this.basicSetIngredient(newIngredient);
   }
 
