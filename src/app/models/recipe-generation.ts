@@ -1,0 +1,26 @@
+import { CakeTier, Ingredient, Recipe, RecipeStep } from '../..';
+
+export interface TierRecipes {
+  sponges: Recipe[];
+  fillings: Recipe[];
+  covers: Recipe[];
+  decorations: Recipe[];
+}
+
+export type CakeRecipes = Map<CakeTier, TierRecipes>;
+
+export type RecipeCategory = 'Sponges' | 'Fillings' | 'Covers' | 'Decorations';
+
+export interface Amount {
+  amount: number;
+  unit: string;
+  categories: Set<RecipeCategory>;
+}
+
+export type RecipeIngredients = Map<Ingredient, Amount>;
+
+export interface RecipeGenerationResult {
+  ingredients: RecipeIngredients;
+  recipeSteps: RecipeStep[];
+  recipe: Recipe;
+}

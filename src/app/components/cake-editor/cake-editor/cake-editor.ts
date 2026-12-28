@@ -4,6 +4,7 @@ import { CakePreview } from '../cake-preview/cake-preview';
 import { TierConfigurator } from '../tier-configurator/tier-configurator';
 import { CakeTier } from '../../../..';
 import { CakeService } from '../../../services/cake-service';
+import { RecipeGeneratorService } from '../../../services/recipe-generator-service';
 
 @Component({
   imports: [ComponentView, CakePreview, TierConfigurator],
@@ -12,6 +13,8 @@ import { CakeService } from '../../../services/cake-service';
   templateUrl: './cake-editor.html',
 })
 export class CakeEditor {
+  private _recipeGenerator = inject(RecipeGeneratorService);
+
   cakeService = inject(CakeService);
   selectedTier = signal<CakeTier | undefined>(undefined);
 
@@ -25,5 +28,12 @@ export class CakeEditor {
 
   updateSelectedTier(tier: CakeTier) {
     this.selectedTier.set(tier);
+  }
+
+  generateRecipe() {
+    const cake = this.cakeService.cakeView();
+    if (cake) {
+      this._recipeGenerator.generateRecipe(cake);
+    }
   }
 }
