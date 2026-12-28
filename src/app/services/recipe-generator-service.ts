@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Cake, CakeBakingPackage, Recipe, RecipeStep } from '../..';
 import {
   CakeRecipes,
+  RecipeCategory,
   RecipeGenerationResult,
   RecipeIngredients,
 } from '../models/recipe-generation';
@@ -48,16 +49,16 @@ export class RecipeGeneratorService {
       tier.eContents().forEach((product) => {
         switch (product.eClass().getClassifierId()) {
           case CakeBakingPackage.SPONGE:
-            sponges.push(product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY));
+            sponges.push(...product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY).elements());
             break;
           case CakeBakingPackage.FILLING:
-            fillings.push(product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY));
+            fillings.push(...product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY).elements());
             break;
           case CakeBakingPackage.COVER:
-            covers.push(product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY));
+            covers.push(...product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY).elements());
             break;
           case CakeBakingPackage.DECORATION:
-            decorations.push(product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY));
+            decorations.push(...product.eGet(CakeBakingPackage.PRODUCT__PRODUCED_BY).elements());
             break;
         }
       });
@@ -75,24 +76,32 @@ export class RecipeGeneratorService {
 
   private aggregateIngredients(recipeCollection: CakeRecipes): RecipeIngredients {
     let recipeIngredients: RecipeIngredients = new Map();
-    for (let [_, recipes] of recipeCollection) {
-      for (const recipe of [
-        ...recipes.sponges,
-        ...recipes.fillings,
-        ...recipes.covers,
-        ...recipes.decorations,
-      ]) {
-        const allIngredients = this._bakeryService.getAllIngredients(recipe);
-        for (const ingredientAmount of allIngredients) {
-          const prevEntry = recipeIngredients.get(ingredientAmount.getIngredient());
-          let unit = prevEntry?.unit;
-          if (!unit) unit = ingredientAmount.getUnit();
-          if (unit !== ingredientAmount.getUnit()) console.log('different units'); // Potentially do conversions for different units
 
-          let amount = prevEntry?.amount
-            ? prevEntry.amount + ingredientAmount.getAmount()
-            : ingredientAmount.getAmount();
-          recipeIngredients.set(ingredientAmount.getIngredient(), { amount, unit });
+    for (let [_, recipes] of recipeCollection) {
+      const categories: [RecipeCategory, Recipe[]][] = [
+        ['Sponges', recipes.sponges],
+        ['Fillings', recipes.fillings],
+        ['Covers', recipes.covers],
+        ['Decorations', recipes.decorations],
+      ];
+
+      for (const [category, categoryRecipes] of categories) {
+        for (const recipe of categoryRecipes) {
+          const allIngredients = this._bakeryService.getAllIngredients(recipe);
+
+          for (const ingredientAmount of allIngredients) {
+            const ingredient = ingredientAmount.getIngredient();
+            const prevEntry = recipeIngredients.get(ingredient);
+
+            const unit = prevEntry?.unit ?? ingredientAmount.getUnit();
+            if (unit !== ingredientAmount.getUnit()) console.log('different units'); // Potentially do conversions for different units
+
+            const amount = (prevEntry?.amount ?? 0) + ingredientAmount.getAmount();
+            const ingredientCategories = prevEntry?.categories ?? new Set();
+            ingredientCategories.add(category);
+
+            recipeIngredients.set(ingredient, { amount, unit, categories: ingredientCategories });
+          }
         }
       }
     }
