@@ -1,9 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { Cake, Recipe } from '../../../..';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucidePencil } from '@ng-icons/lucide';
 
 @Component({
-  imports: [],
+  imports: [NgIcon],
   selector: 'app-recipe-overview',
+  providers: [provideIcons({ lucidePencil })],
   styleUrl: './recipe-overview.css',
   templateUrl: './recipe-overview.html',
 })

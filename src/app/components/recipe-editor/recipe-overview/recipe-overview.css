@@ -1,15 +1,92 @@
+:host {
+  display: block;
+}
+
 .overview {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 110px;
+  box-sizing: border-box;
+  padding: var(--spacing-12) 20px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-warm-sm);
 }
 
 .details-container {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.details-container > div {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-32);
+  min-width: 0;
+}
+
+.details-container input {
+  width: min(100%, 20rem);
+  flex: 0 1 20rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--font-section);
+}
+
+.details-container ng-icon {
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.details-container span {
+  margin-top: var(--spacing-4);
+  color: var(--text-secondary);
+  font: var(--font-body);
+}
+
+.details-container input:focus-visible {
+  border-radius: var(--radius-8);
+  background: var(--surface-selected);
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 1px;
 }
 
 .time-container {
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  margin-left: var(--spacing-24);
+}
+
+.time-container span:first-child {
+  color: var(--text-primary);
+  font: var(--font-card);
+}
+
+.time-container span:last-child {
+  margin-top: var(--spacing-4);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+}
+
+@media (max-width: 560px) {
+  .overview {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+
+  .time-container {
+    margin-left: 0;
+  }
 }

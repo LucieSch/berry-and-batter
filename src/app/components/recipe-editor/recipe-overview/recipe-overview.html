@@ -1,6 +1,9 @@
 <div class="overview">
   <div class="details-container">
-    <input type="text" [value]="recipe()?.getName() ?? ''" />
+    <div>
+      <input type="text" [value]="recipe()?.getName() ?? ''" />
+      <ng-icon name="lucidePencil"></ng-icon>
+    </div>
     <span>{{ recipeDetails() }}</span>
   </div>
   <div class="time-container">
