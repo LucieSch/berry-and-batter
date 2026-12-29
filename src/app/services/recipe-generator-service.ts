@@ -5,8 +5,14 @@ import {
   RecipeCategory,
   RecipeGenerationResult,
   RecipeIngredients,
+  TierRecipes,
 } from '../models/recipe-generation';
 import { BakeryService } from './bakery-service';
+
+interface CategorizedRecipeStep {
+  recipeStep: RecipeStep;
+  category: RecipeCategory;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +22,42 @@ export class RecipeGeneratorService {
 
   readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
 
+  public updateRecipeGenerationResult(recipe: Recipe) {
+    const currentResult = this.recipeGenerationResult();
+    const recipeSteps = recipe.getRecipeSteps().elements();
+    const recipeStepCategories =
+      currentResult?.recipe === recipe
+        ? currentResult.recipeStepCategories
+        : this.getCategorizedRecipeSteps(
+            this.collectRecipes(recipe.getProduces().elements()[0] as Cake),
+          ).map(({ category }) => category);
+
+    if (recipeSteps.length !== recipeStepCategories.length) {
+      throw new Error('Recipe step categories do not match recipe steps.');
+    }
+
+    const categorizedRecipeSteps = recipeSteps.map((recipeStep, index) => ({
+      recipeStep,
+      category: recipeStepCategories[index],
+    }));
+    const ingredients = this.aggregateIngredients(categorizedRecipeSteps);
+    const result = {
+      ingredients,
+      recipeSteps,
+      recipeStepCategories,
+      recipe,
+    };
+
+    this.recipeGenerationResult.set(result);
+    return result;
+  }
+
   public generateRecipe(cake: Cake): RecipeGenerationResult {
     const recipeCollection = this.collectRecipes(cake);
-    const ingredients = this.aggregateIngredients(recipeCollection);
-    const recipeSteps = this.optimizeRecipeSteps(recipeCollection);
+    const categorizedRecipeSteps = this.getCategorizedRecipeSteps(recipeCollection);
+    const ingredients = this.aggregateIngredients(categorizedRecipeSteps);
+    const recipeSteps = categorizedRecipeSteps.map(({ recipeStep }) => recipeStep);
+    const recipeStepCategories = categorizedRecipeSteps.map(({ category }) => category);
 
     let minEstimatedTime = 0;
     recipeSteps.forEach((recipeStep) => (minEstimatedTime += recipeStep.getDuration()));
@@ -29,12 +67,16 @@ export class RecipeGeneratorService {
 
     // Create resulting recipe model object and connect it to the cake
     const recipe = this._bakeryService.createRecipe(recipeName, '', minEstimatedTime, servings);
-    recipeSteps.forEach((recipeStep) => this._bakeryService.addRecipeStep(recipe, recipeStep));
+    recipeSteps.forEach((recipeStep) => {
+      const recipeStepCopy = this._bakeryService.copyRecipeStep(recipeStep);
+      this._bakeryService.addRecipeStep(recipe, recipeStepCopy);
+    });
     this._bakeryService.linkRecipeToProduct(recipe, cake);
 
     const result = {
       ingredients,
       recipeSteps,
+      recipeStepCategories,
       recipe,
     };
 
@@ -79,55 +121,47 @@ export class RecipeGeneratorService {
     return recipeCollection;
   }
 
-  private aggregateIngredients(recipeCollection: CakeRecipes): RecipeIngredients {
+  private aggregateIngredients(categorizedRecipeSteps: CategorizedRecipeStep[]): RecipeIngredients {
     let recipeIngredients: RecipeIngredients = new Map();
 
-    for (let [_, recipes] of recipeCollection) {
-      const categories: [RecipeCategory, Recipe[]][] = [
-        ['Sponges', recipes.sponges],
-        ['Fillings', recipes.fillings],
-        ['Covers', recipes.covers],
-        ['Decorations', recipes.decorations],
-      ];
+    for (const { recipeStep, category } of categorizedRecipeSteps) {
+      for (const ingredientAmount of recipeStep.getIngredients().elements()) {
+        const ingredient = ingredientAmount.getIngredient();
+        const prevEntry = recipeIngredients.get(ingredient);
 
-      for (const [category, categoryRecipes] of categories) {
-        for (const recipe of categoryRecipes) {
-          const allIngredients = this._bakeryService.getAllIngredients(recipe);
+        const unit = prevEntry?.unit ?? ingredientAmount.getUnit();
+        if (unit !== ingredientAmount.getUnit()) console.log('different units'); // Potentially do conversions for different units
 
-          for (const ingredientAmount of allIngredients) {
-            const ingredient = ingredientAmount.getIngredient();
-            const prevEntry = recipeIngredients.get(ingredient);
+        const amount = (prevEntry?.amount ?? 0) + ingredientAmount.getAmount();
+        const ingredientCategories = prevEntry?.categories ?? new Set<RecipeCategory>();
+        ingredientCategories.add(category);
 
-            const unit = prevEntry?.unit ?? ingredientAmount.getUnit();
-            if (unit !== ingredientAmount.getUnit()) console.log('different units'); // Potentially do conversions for different units
-
-            const amount = (prevEntry?.amount ?? 0) + ingredientAmount.getAmount();
-            const ingredientCategories = prevEntry?.categories ?? new Set();
-            ingredientCategories.add(category);
-
-            recipeIngredients.set(ingredient, { amount, unit, categories: ingredientCategories });
-          }
-        }
+        recipeIngredients.set(ingredient, { amount, unit, categories: ingredientCategories });
       }
     }
     return recipeIngredients;
   }
 
-  private optimizeRecipeSteps(recipeCollection: CakeRecipes): RecipeStep[] {
-    const allRecipeSteps: RecipeStep[] = [];
-    const recipeTypes = ['sponges', 'fillings', 'covers', 'decorations'] as const;
+  private getCategorizedRecipeSteps(recipeCollection: CakeRecipes): CategorizedRecipeStep[] {
+    const categorizedRecipeSteps: CategorizedRecipeStep[] = [];
+    const recipeTypes: [RecipeCategory, keyof TierRecipes][] = [
+      ['Sponges', 'sponges'],
+      ['Fillings', 'fillings'],
+      ['Covers', 'covers'],
+      ['Decorations', 'decorations'],
+    ];
 
-    const tiers = Array.from(recipeCollection.values());
+    for (const [category, recipeType] of recipeTypes) {
+      for (const tierRecipes of recipeCollection.values()) {
+        for (const recipe of tierRecipes[recipeType]) {
+          for (const recipeStep of this._bakeryService.getRecipeSteps(recipe)) {
+            categorizedRecipeSteps.push({ recipeStep, category });
+          }
+        }
+      }
+    }
 
-    recipeTypes.forEach((type) => {
-      tiers.forEach((recipes) => {
-        allRecipeSteps.push(
-          ...recipes[type].flatMap((recipe) => this._bakeryService.getRecipeSteps(recipe)),
-        );
-      });
-    });
-
-    return allRecipeSteps;
+    return categorizedRecipeSteps;
   }
 
   private estimateServings(cake: Cake) {

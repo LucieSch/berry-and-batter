@@ -434,6 +434,26 @@ export class BakeryService {
     }
   }
 
+  public copyRecipeStep(recipeStep: RecipeStep): RecipeStep {
+    const copy = this.createRecipeStep(
+      recipeStep.getTitle(),
+      recipeStep.getDescription(),
+      recipeStep.getDuration(),
+    );
+
+    for (const ingredientAmount of recipeStep.getIngredients()) {
+      const ingredientCopy = this.createIngredientAmount(
+        ingredientAmount.getIngredient(),
+        ingredientAmount.getAmount(),
+        ingredientAmount.getUnit(),
+      );
+
+      this.addIngredientToRecipeStep(copy, ingredientCopy);
+    }
+
+    return copy;
+  }
+
   private notifyRecipesChanged() {
     this._recipes.update((recipes) => [...recipes]);
   }

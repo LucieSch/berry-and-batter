@@ -29,7 +29,10 @@ function initializeIngredients() {
   const ingredient4 = new IngredientImpl();
   ingredient4.setName('Ingredient 4');
 
-  return [ingredient1, ingredient2, ingredient3, ingredient4];
+  const ingredient5 = new IngredientImpl();
+  ingredient5.setName('Ingredient 5');
+
+  return [ingredient1, ingredient2, ingredient3, ingredient4, ingredient5];
 }
 
 function initializeRecipe(recipeStepTitle: string, ingredients: IngredientImpl[]) {
@@ -97,8 +100,8 @@ describe('RecipeGeneratorService', () => {
   let bakeryServiceMock: {
     createRecipe: ReturnType<typeof vi.fn>;
     addRecipeStep: ReturnType<typeof vi.fn>;
+    copyRecipeStep: ReturnType<typeof vi.fn>;
     linkRecipeToProduct: ReturnType<typeof vi.fn>;
-    getAllIngredients: ReturnType<typeof vi.fn>;
     getRecipeSteps: ReturnType<typeof vi.fn>;
   };
 
@@ -114,15 +117,27 @@ describe('RecipeGeneratorService', () => {
   beforeEach(() => {
     bakeryServiceMock = {
       createRecipe: vi.fn(),
-      addRecipeStep: vi.fn(),
-      linkRecipeToProduct: vi.fn(),
-      getAllIngredients: vi.fn((recipe: Recipe) =>
-        recipe
-          .getRecipeSteps()
-          .elements()
-          .flatMap((step) => step.getIngredients().elements()),
+      addRecipeStep: vi.fn((recipe: Recipe, recipeStep: RecipeStepImpl) =>
+        recipe.getRecipeSteps().add(recipeStep),
       ),
-      getRecipeSteps: vi.fn(),
+      copyRecipeStep: vi.fn((recipeStep: RecipeStepImpl) => {
+        const copy = new RecipeStepImpl();
+        copy.setTitle(recipeStep.getTitle());
+        copy.setDescription(recipeStep.getDescription());
+        copy.setDuration(recipeStep.getDuration());
+
+        for (const ingredientAmount of recipeStep.getIngredients().elements()) {
+          const ingredientCopy = new IngredientAmountImpl();
+          ingredientCopy.setIngredient(ingredientAmount.getIngredient());
+          ingredientCopy.setAmount(ingredientAmount.getAmount());
+          ingredientCopy.setUnit(ingredientAmount.getUnit());
+          copy.getIngredients().add(ingredientCopy);
+        }
+
+        return copy;
+      }),
+      linkRecipeToProduct: vi.fn(),
+      getRecipeSteps: vi.fn((recipe: Recipe) => recipe.getRecipeSteps().elements()),
     };
     TestBed.configureTestingModule({
       providers: [{ provide: BakeryService, useValue: bakeryServiceMock }],
@@ -213,6 +228,16 @@ describe('RecipeGeneratorService', () => {
       ],
     ]);
 
+    const expectedRecipeStepCategories = [
+      'Sponges',
+      'Sponges',
+      'Fillings',
+      'Fillings',
+      'Covers',
+      'Covers',
+      'Decorations',
+      'Decorations',
+    ];
     const expectedRecipeSteps = [
       ...tier1.spongeRecipe.getRecipeSteps().elements(),
       ...tier2.spongeRecipe.getRecipeSteps().elements(),
@@ -227,7 +252,35 @@ describe('RecipeGeneratorService', () => {
     expect(result).toEqual({
       ingredients: expectedRecipeIngredients,
       recipeSteps: expectedRecipeSteps,
+      recipeStepCategories: expectedRecipeStepCategories,
       recipe: recipe,
     });
+  });
+
+  it('should refresh ingredients from the edited recipe and retain their categories', () => {
+    const recipe = new RecipeImpl();
+    bakeryServiceMock.createRecipe.mockReturnValue(recipe);
+    service.generateRecipe(cake);
+
+    const addedIngredientAmount = new IngredientAmountImpl();
+    addedIngredientAmount.setIngredient(ingredients[4]);
+    addedIngredientAmount.setAmount(5);
+    addedIngredientAmount.setUnit('tsp');
+    recipe.getRecipeSteps().elements()[0].getIngredients().add(addedIngredientAmount);
+
+    const result = service.updateRecipeGenerationResult(recipe);
+
+    expect(result.ingredients.get(ingredients[4])).toEqual({
+      amount: 5,
+      unit: 'tsp',
+      categories: new Set(['Sponges']),
+    });
+    expect(result.ingredients.get(ingredients[1])).toEqual({
+      amount: 60,
+      unit: 'g',
+      categories: new Set(['Sponges', 'Fillings']),
+    });
+    expect(result.recipeSteps).toEqual(recipe.getRecipeSteps().elements());
+    expect(service.recipeGenerationResult()).toBe(result);
   });
 });

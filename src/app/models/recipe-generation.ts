@@ -22,5 +22,6 @@ export type RecipeIngredients = Map<Ingredient, Amount>;
 export interface RecipeGenerationResult {
   ingredients: RecipeIngredients;
   recipeSteps: RecipeStep[];
+  recipeStepCategories: RecipeCategory[];
   recipe: Recipe;
 }

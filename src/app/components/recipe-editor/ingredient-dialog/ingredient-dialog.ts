@@ -23,6 +23,10 @@ export class IngredientDialog {
   private readonly _recipeGenerator = inject(RecipeGeneratorService);
 
   readonly ingredients = this._bakeryService.ingredients;
+  readonly recipe = computed(() => {
+    const result = this._recipeGenerator.recipeGenerationResult();
+    return result?.recipe;
+  });
   readonly recipeSteps = computed(() => {
     const recipe = this._recipeGenerator.recipeGenerationResult()?.recipe;
     if (!recipe) return [];
@@ -58,6 +62,12 @@ export class IngredientDialog {
             formValue.unit,
           );
           this._bakeryService.addIngredientToRecipeStep(recipeStep, ingredientAmount);
+
+          // Recalculate the recipe generation result
+          const recipe = this.recipe();
+          console.log('recipe', recipe);
+          if (recipe) this._recipeGenerator.updateRecipeGenerationResult(recipe);
+
           this._dialogRef.close();
         },
       },
