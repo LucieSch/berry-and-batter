@@ -17,6 +17,7 @@
 
 .details-container {
   display: flex;
+  flex: 1;
   flex-direction: column;
   min-width: 0;
 }
@@ -29,11 +30,12 @@
 }
 
 .details-container input {
-  width: min(100%, 20rem);
-  flex: 0 1 20rem;
-  min-width: 0;
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 12ch;
   padding: 0;
   border: 0;
+  field-sizing: content;
   background: transparent;
   color: var(--text-primary);
   font: var(--font-section);
