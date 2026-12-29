@@ -1,1 +1,64 @@
-<p>ingredient-dialog works!</p>
+<div class="dialog">
+  <h2>Add a new ingredient</h2>
+  <form [formRoot]="ingredientForm">
+    <div>
+      <label for="ingredient">Ingredient</label>
+      <select id="ingredients" [formField]="ingredientForm.ingredient">
+        @for (ingredient of ingredients(); track $index) {
+          <option [value]="$index">{{ ingredient.getName() }}</option>
+        }
+      </select>
+
+      @if (ingredientForm.ingredient().touched() && ingredientForm.ingredient().invalid()) {
+        @for (error of ingredientForm.ingredient().errors(); track error) {
+          <span>{{ error.message }}</span>
+        }
+      }
+    </div>
+    <div>
+      <label for="amount">Amount</label>
+      <input id="amount" type="number" [formField]="ingredientForm.amount" />
+
+      @if (ingredientForm.amount().touched() && ingredientForm.amount().invalid()) {
+        @for (error of ingredientForm.amount().errors(); track error) {
+          <span>{{ error.message }}</span>
+        }
+      }
+    </div>
+    <div>
+      <label for="unit">Unit</label>
+      <select id="unit" [formField]="ingredientForm.unit">
+        <option value="g">g</option>
+        <option value="ml">ml</option>
+        <option value="tbsp">tbsp</option>
+        <option value="tsp">tsp</option>
+        <option value="pinch">pinch</option>
+        <option value="piece">piece</option>
+      </select>
+
+      @if (ingredientForm.unit().touched() && ingredientForm.unit().invalid()) {
+        @for (error of ingredientForm.unit().errors(); track error) {
+          <span>{{ error.message }}</span>
+        }
+      }
+    </div>
+    <div>
+      <label for="recipeStep">Recipe Step</label>
+      <select id="recipeStep" [formField]="ingredientForm.recipeStep">
+        @for (recipeStep of recipeSteps(); track $index) {
+          <option [value]="$index">{{ recipeStep.getTitle() }}</option>
+        }
+      </select>
+
+      @if (ingredientForm.recipeStep().touched() && ingredientForm.recipeStep().invalid()) {
+        @for (error of ingredientForm.recipeStep().errors(); track error) {
+          <span>{{ error.message }}</span>
+        }
+      }
+    </div>
+    <div>
+      <button type="button" (click)="closeDialog()">Cancel</button>
+      <button type="submit">Add ingredient</button>
+    </div>
+  </form>
+</div>

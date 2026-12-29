@@ -1,7 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RecipeIngredients } from '../../../models/recipe-generation';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus } from '@ng-icons/lucide';
+import { IngredientDialog } from '../ingredient-dialog/ingredient-dialog';
+import { Dialog } from '@angular/cdk/dialog';
 
 @Component({
   imports: [NgIcon],
@@ -11,5 +13,15 @@ import { lucidePlus } from '@ng-icons/lucide';
   templateUrl: './ingredients-view.html',
 })
 export class IngredientsView {
+  private _dialog = inject(Dialog);
+
   ingredients = input.required<RecipeIngredients>();
+
+  openDialog() {
+    this._dialog.open(IngredientDialog, {
+      width: '400px',
+      hasBackdrop: true,
+      ariaLabel: 'Ingredient Addition Dialog',
+    });
+  }
 }

@@ -121,6 +121,16 @@ export class BakeryService {
     ),
   );
 
+  /*
+   * Computed signal to filter and return only the ingredients from the bakery's products.
+   */
+  readonly ingredients = computed(() =>
+    this._products().filter(
+      (product): product is Ingredient =>
+        product.eClass().getClassifierId() === CakeBakingPackage.INGREDIENT,
+    ),
+  );
+
   constructor() {
     // Initialize the bakery with the predefined components
     this.initializeBakery();
