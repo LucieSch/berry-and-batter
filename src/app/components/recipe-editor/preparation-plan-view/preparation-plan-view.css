@@ -1,5 +1,96 @@
+:host {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-16) var(--spacing-16) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-warm-sm);
+  overflow: hidden;
+}
+
+.section-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-default);
+}
+
+h3 {
+  margin: 0 var(--spacing-8);
+  color: var(--text-primary);
+  font: var(--font-section);
+}
+
+p {
+  margin: var(--spacing-4) var(--spacing-8) var(--spacing-16);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+}
+
+.steps-scroll {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.steps-scroll app-recipe-step-view {
+  display: block;
+  flex: 0 0 auto;
+}
+
 .footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--spacing-8);
+  margin: 0 calc(-1 * var(--spacing-16)) 0;
+  padding: var(--spacing-8) var(--spacing-16) var(--spacing-12);
+  background: var(--surface-default);
+}
+
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--font-button);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.footer button:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 2px;
+}
+
+.footer span {
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer span {
+    text-align: left;
+  }
 }
