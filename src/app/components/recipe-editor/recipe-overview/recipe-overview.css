@@ -1,0 +1,15 @@
+.overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.details-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.time-container {
+  display: flex;
+  flex-direction: column;
+}
