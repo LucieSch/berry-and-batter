@@ -1,1 +1,30 @@
-<p>ingredients-view works!</p>
+<h3>Ingredients</h3>
+<p>{{ ingredients().size }} ingredients · totals for both tiers</p>
+<table>
+  <tr>
+    <th>INGREDIENT</th>
+    <th>QUANTITY</th>
+    <th>USED IN</th>
+  </tr>
+  @for (entry of ingredients().entries(); track entry[0]) {
+    <tr>
+      <td>{{ entry[0].getName() }}</td>
+      <td>
+        <input type="number" [value]="entry[1].amount" />
+        <span>{{ entry[1].unit }}</span>
+      </td>
+      <td>
+        @for (category of entry[1].categories; track $index) {
+          {{ category }}
+          @if (!$last) {
+            +
+          }
+        }
+      </td>
+    </tr>
+  }
+</table>
+<button>
+  <ng-icon name="lucidePlus"></ng-icon>
+  Add ingredient
+</button>
