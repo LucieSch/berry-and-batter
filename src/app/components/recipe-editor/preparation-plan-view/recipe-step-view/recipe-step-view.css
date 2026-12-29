@@ -1,0 +1,9 @@
+.recipe-step-container {
+  display: flex;
+  align-items: center;
+}
+
+.recipe-text {
+  display: flex;
+  flex-direction: column;
+}

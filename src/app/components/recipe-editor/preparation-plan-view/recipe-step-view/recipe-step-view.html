@@ -1,0 +1,12 @@
+<div class="recipe-step-container">
+  <span>{{ index() }}</span>
+  <div class="recipe-text">
+    <input type="text" [value]="recipeStep().getTitle()" />
+    <input type="text" [value]="recipeStep().getDescription()" />
+  </div>
+  <span>
+    <input type="number" [value]="recipeStep().getDuration()" />
+    min
+  </span>
+  <ng-icon name="lucidePencil"></ng-icon>
+</div>
