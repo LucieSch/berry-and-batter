@@ -1,9 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideArrowLeft, lucideArrowRight, lucideSparkles } from '@ng-icons/lucide';
+import { RecipeOverview } from '../recipe-overview/recipe-overview';
+import { IngredientsView } from '../ingredients-view/ingredients-view';
+import { PreparationPlanView } from '../preparation-plan-view/preparation-plan-view';
+import { RecipeGeneratorService } from '../../../services/recipe-generator-service';
 
 @Component({
-  imports: [],
+  imports: [NgIcon, RecipeOverview, IngredientsView, PreparationPlanView],
   selector: 'app-recipe-editor',
+  providers: [provideIcons({ lucideArrowLeft, lucideArrowRight, lucideSparkles })],
   styleUrl: './recipe-editor.css',
   templateUrl: './recipe-editor.html',
 })
-export class RecipeEditor {}
+export class RecipeEditor {
+  private _recipeGeneratorService = inject(RecipeGeneratorService);
+
+  ingredients = computed(() => {
+    const recipeGenerationResult = this._recipeGeneratorService.recipeGenerationResult();
+    return recipeGenerationResult?.ingredients ?? new Map();
+  });
+
+  recipeSteps = computed(() => {
+    const recipeGenerationResult = this._recipeGeneratorService.recipeGenerationResult();
+    return recipeGenerationResult?.recipeSteps ?? [];
+  });
+
+  recipe = computed(() => {
+    const recipeGenerationResult = this._recipeGeneratorService.recipeGenerationResult();
+    return recipeGenerationResult?.recipe;
+  });
+}
