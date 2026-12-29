@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RecipeStep } from '../../../..';
+import { RecipeStepView } from './recipe-step-view/recipe-step-view';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucidePlus } from '@ng-icons/lucide';
 
 @Component({
-  imports: [],
+  imports: [RecipeStepView, NgIcon],
   selector: 'app-preparation-plan-view',
+  providers: [provideIcons({ lucidePlus })],
   styleUrl: './preparation-plan-view.css',
   templateUrl: './preparation-plan-view.html',
 })
-export class PreparationPlanView {}
+export class PreparationPlanView {
+  recipeSteps = input.required<RecipeStep[]>();
+}

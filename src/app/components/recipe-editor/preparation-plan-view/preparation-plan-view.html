@@ -1,1 +1,12 @@
-<p>preparation-plan-view works!</p>
+<h3>Preparation plan</h3>
+<p>A clear path from first whisk to final flourish.</p>
+@for (recipeStep of recipeSteps(); track recipeStep) {
+  <app-recipe-step-view [recipeStep]="recipeStep" [index]="$index" />
+}
+<div class="footer">
+  <button>
+    <ng-icon name="lucidePlus"></ng-icon>
+    Add step
+  </button>
+  <span>Drag to reorder · Click any text to edit</span>
+</div>
