@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Cake, CakeBakingPackage, Recipe, RecipeStep } from '../..';
 import {
   CakeRecipes,
@@ -13,6 +13,8 @@ import { BakeryService } from './bakery-service';
 })
 export class RecipeGeneratorService {
   private _bakeryService = inject(BakeryService);
+
+  readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
 
   public generateRecipe(cake: Cake): RecipeGenerationResult {
     const recipeCollection = this.collectRecipes(cake);
@@ -30,11 +32,14 @@ export class RecipeGeneratorService {
     recipeSteps.forEach((recipeStep) => this._bakeryService.addRecipeStep(recipe, recipeStep));
     this._bakeryService.linkRecipeToProduct(recipe, cake);
 
-    return {
+    const result = {
       ingredients,
       recipeSteps,
       recipe,
     };
+
+    this.recipeGenerationResult.set(result);
+    return result;
   }
 
   private collectRecipes(cake: Cake): CakeRecipes {
