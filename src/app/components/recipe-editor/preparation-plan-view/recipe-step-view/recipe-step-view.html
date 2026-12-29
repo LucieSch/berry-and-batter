@@ -2,7 +2,7 @@
   <span>{{ index() }}</span>
   <div class="recipe-text">
     <input type="text" [value]="recipeStep().getTitle()" />
-    <input type="text" [value]="recipeStep().getDescription()" />
+    <textarea rows="2" [value]="recipeStep().getDescription()"></textarea>
   </div>
   <span>
     <input type="number" [value]="recipeStep().getDuration()" />

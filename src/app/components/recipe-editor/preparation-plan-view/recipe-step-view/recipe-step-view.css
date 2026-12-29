@@ -1,9 +1,99 @@
+:host {
+  display: block;
+}
+
 .recipe-step-container {
   display: flex;
   align-items: center;
+  gap: var(--spacing-12);
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-control);
+}
+
+.recipe-step-container > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-cream);
+  color: var(--action-primary);
+  font: var(--font-caption);
 }
 
 .recipe-text {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.recipe-text input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recipe-text input:first-child {
+  color: var(--text-primary);
+  font: var(--font-label);
+}
+
+.recipe-text textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(1.45em);
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  field-sizing: content;
+  resize: none;
+}
+
+.recipe-step-container > span:nth-of-type(2) {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--spacing-4);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  white-space: nowrap;
+}
+
+.recipe-step-container > span:nth-of-type(2) input {
+  width: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.recipe-step-container ng-icon {
+  flex: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+.recipe-step-container input:focus-visible,
+.recipe-step-container textarea:focus-visible {
+  border-radius: var(--radius-8);
+  background: var(--surface-selected);
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 1px;
 }
