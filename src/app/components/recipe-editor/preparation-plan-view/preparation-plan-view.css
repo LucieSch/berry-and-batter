@@ -46,6 +46,23 @@ p {
   flex: 0 0 auto;
 }
 
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: var(--radius-control);
+  opacity: 0.9;
+  box-shadow: 0 8px 24x rgba(0, 0, 0, 0.15);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.25;
+  border: 2px dashed #aaa;
+  border-radius: var(--radius-control);
+}
+
+.cdk-drop-list-draggin app-recipe-step-view:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
+}
+
 .footer {
   position: sticky;
   bottom: 0;
