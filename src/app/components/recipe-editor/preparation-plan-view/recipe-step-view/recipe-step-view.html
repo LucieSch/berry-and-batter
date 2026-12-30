@@ -30,10 +30,10 @@
   <details class="step-ingredients">
     <summary [attr.aria-label]="'Ingredients for step ' + index()">
       <span>Ingredients</span>
-      <span>{{ recipeStep().getIngredients().elements().length }} items</span>
+      <span>{{ ingredientAmounts().length }} items</span>
     </summary>
     <div class="ingredient-list">
-      @for (ingredientAmount of recipeStep().getIngredients().elements(); track ingredientAmount) {
+      @for (ingredientAmount of ingredientAmounts(); track ingredientAmount) {
         <div class="ingredient-row">
           <span class="ingredient-name">{{ ingredientAmount.getIngredient().getName() }}</span>
           <input

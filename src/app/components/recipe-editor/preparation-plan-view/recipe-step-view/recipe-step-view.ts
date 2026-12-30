@@ -15,6 +15,7 @@ export class RecipeStepView {
   private readonly _bakeryService = inject(BakeryService);
 
   recipeStep = input.required<RecipeStep>();
+  ingredientAmounts = input.required<IngredientAmount[]>();
   index = input.required<number>();
 
   changed = output();

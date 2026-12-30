@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { RecipeStep } from '../../../..';
 import { RecipeStepView } from './recipe-step-view/recipe-step-view';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -13,6 +13,12 @@ import { lucidePlus } from '@ng-icons/lucide';
 })
 export class PreparationPlanView {
   recipeSteps = input.required<RecipeStep[]>();
+  stepViews = computed(() =>
+    this.recipeSteps().map((recipeStep) => ({
+      recipeStep,
+      ingredientAmounts: recipeStep.getIngredients().elements(),
+    })),
+  );
 
   changed = output();
   addStep = output();

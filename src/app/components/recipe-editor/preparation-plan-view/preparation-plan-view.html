@@ -3,8 +3,13 @@
   <p>A clear path from first whisk to final flourish.</p>
 </div>
 <div class="steps-scroll">
-  @for (recipeStep of recipeSteps(); track recipeStep) {
-    <app-recipe-step-view [recipeStep]="recipeStep" [index]="$index + 1" (changed)="onChange()" />
+  @for (step of stepViews(); track step.recipeStep) {
+    <app-recipe-step-view
+      [recipeStep]="step.recipeStep"
+      [ingredientAmounts]="step.ingredientAmounts"
+      [index]="$index + 1"
+      (changed)="onChange()"
+    />
   }
 </div>
 <div class="footer">
