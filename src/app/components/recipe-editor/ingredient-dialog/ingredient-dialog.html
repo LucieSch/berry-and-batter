@@ -46,7 +46,7 @@
       <label for="recipeStep">Recipe Step</label>
       <select id="recipeStep" [formField]="ingredientForm.recipeStep">
         @for (recipeStep of recipeSteps(); track $index) {
-          <option [value]="$index">{{ recipeStep.getTitle() }}</option>
+          <option [value]="$index">{{ $index + 1 }}. {{ recipeStep.getTitle() }}</option>
         }
       </select>
       <span class="hint">Select the recipe step in which this ingredient will be used.</span>
