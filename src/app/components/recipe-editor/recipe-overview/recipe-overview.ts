@@ -1,7 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Cake, Recipe } from '../../../..';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil } from '@ng-icons/lucide';
+import { BakeryService } from '../../../services/bakery-service';
 
 @Component({
   imports: [NgIcon],
@@ -11,6 +12,8 @@ import { lucidePencil } from '@ng-icons/lucide';
   templateUrl: './recipe-overview.html',
 })
 export class RecipeOverview {
+  private readonly _bakeryService = inject(BakeryService);
+
   recipe = input.required<Recipe | undefined>();
 
   recipeDetails = computed(() => {
@@ -27,4 +30,12 @@ export class RecipeOverview {
   });
 
   estimatedTime = computed(() => this.recipe()?.getEstimatedTime());
+
+  onNameChange(event: Event) {
+    const recipe = this.recipe();
+    if (!recipe) return;
+
+    const input = event.target as HTMLInputElement;
+    this._bakeryService.updateRecipe(recipe, { name: input.value });
+  }
 }
