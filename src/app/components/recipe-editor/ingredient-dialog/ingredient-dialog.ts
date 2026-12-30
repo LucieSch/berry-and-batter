@@ -65,7 +65,6 @@ export class IngredientDialog {
 
           // Recalculate the recipe generation result
           const recipe = this.recipe();
-          console.log('recipe', recipe);
           if (recipe) this._recipeGenerator.updateRecipeGenerationResult(recipe);
 
           this._dialogRef.close();
