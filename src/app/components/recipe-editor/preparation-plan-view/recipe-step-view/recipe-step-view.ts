@@ -13,4 +13,11 @@ import { lucidePencil } from '@ng-icons/lucide';
 export class RecipeStepView {
   recipeStep = input.required<RecipeStep>();
   index = input.required<number>();
+
+  keepAmountNonNegative(event: Event): void {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.valueAsNumber < 0) {
+      input.value = '0';
+    }
+  }
 }

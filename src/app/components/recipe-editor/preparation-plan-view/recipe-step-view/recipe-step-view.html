@@ -1,12 +1,53 @@
-<div class="recipe-step-container">
-  <span>{{ index() }}</span>
-  <div class="recipe-text">
-    <input type="text" [value]="recipeStep().getTitle()" />
-    <textarea rows="2" [value]="recipeStep().getDescription()"></textarea>
+<article class="recipe-step-container">
+  <div class="step-header">
+    <span class="step-number">{{ index() }}</span>
+    <div class="recipe-text">
+      <input
+        type="text"
+        [value]="recipeStep().getTitle()"
+        [attr.aria-label]="'Step ' + index() + ' title'"
+      />
+      <textarea
+        rows="2"
+        [value]="recipeStep().getDescription()"
+        [attr.aria-label]="'Step ' + index() + ' description'"
+      ></textarea>
+    </div>
+    <label class="duration-field">
+      <input
+        type="number"
+        [value]="recipeStep().getDuration()"
+        [attr.aria-label]="'Step ' + index() + ' duration in minutes'"
+      />
+      <span>min</span>
+    </label>
+    <ng-icon name="lucidePencil" aria-hidden="true"></ng-icon>
   </div>
-  <span>
-    <input type="number" [value]="recipeStep().getDuration()" />
-    min
-  </span>
-  <ng-icon name="lucidePencil"></ng-icon>
-</div>
+
+  <details class="step-ingredients">
+    <summary [attr.aria-label]="'Ingredients for step ' + index()">
+      <span>Ingredients</span>
+      <span>{{ recipeStep().getIngredients().elements().length }} items</span>
+    </summary>
+    <div class="ingredient-list">
+      @for (ingredientAmount of recipeStep().getIngredients().elements(); track ingredientAmount) {
+        <div class="ingredient-row">
+          <span class="ingredient-name">{{ ingredientAmount.getIngredient().getName() }}</span>
+          <input
+            type="number"
+            min="0"
+            step="any"
+            [value]="ingredientAmount.getAmount()"
+            (input)="keepAmountNonNegative($event)"
+            [attr.aria-label]="
+              ingredientAmount.getIngredient().getName() + ' amount for step ' + index()
+            "
+          />
+          <span class="ingredient-unit">{{ ingredientAmount.getUnit() }}</span>
+        </div>
+      } @empty {
+        <p class="empty-ingredients">No ingredients assigned to this step.</p>
+      }
+    </div>
+  </details>
+</article>
