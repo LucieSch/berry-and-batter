@@ -1,7 +1,8 @@
-import { Component, input } from '@angular/core';
-import { RecipeStep } from '../../../../..';
+import { Component, inject, input } from '@angular/core';
+import { IngredientAmount, RecipeStep } from '../../../../..';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil } from '@ng-icons/lucide';
+import { BakeryService } from '../../../../services/bakery-service';
 
 @Component({
   imports: [NgIcon],
@@ -11,13 +12,44 @@ import { lucidePencil } from '@ng-icons/lucide';
   templateUrl: './recipe-step-view.html',
 })
 export class RecipeStepView {
+  private readonly _bakeryService = inject(BakeryService);
+
   recipeStep = input.required<RecipeStep>();
   index = input.required<number>();
 
-  keepAmountNonNegative(event: Event): void {
-    const input = event.target;
-    if (input instanceof HTMLInputElement && input.valueAsNumber < 0) {
+  onTitleChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    this._bakeryService.updateRecipeStep(this.recipeStep(), { title: input.value });
+  }
+
+  onDescriptionChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    this._bakeryService.updateRecipeStep(this.recipeStep(), { description: input.value });
+  }
+
+  onDurationChange(event: Event) {
+    const duration = this.keepNonNegative(event);
+
+    this._bakeryService.updateRecipeStep(this.recipeStep(), { duration: duration });
+  }
+
+  onIngredientAmountChange(event: Event, ingredientAmount: IngredientAmount) {
+    const amount = this.keepNonNegative(event);
+
+    this._bakeryService.updateIngredientAmount(ingredientAmount, { amount: amount });
+  }
+
+  private keepNonNegative(event: Event): number {
+    const input = event.target as HTMLInputElement;
+    const value = Number(input.value);
+
+    if (value < 0) {
       input.value = '0';
+      return 0;
     }
+
+    return value;
   }
 }

@@ -5,11 +5,13 @@
       <input
         type="text"
         [value]="recipeStep().getTitle()"
+        (input)="onTitleChange($event)"
         [attr.aria-label]="'Step ' + index() + ' title'"
       />
       <textarea
         rows="2"
         [value]="recipeStep().getDescription()"
+        (input)="onDescriptionChange($event)"
         [attr.aria-label]="'Step ' + index() + ' description'"
       ></textarea>
     </div>
@@ -17,6 +19,7 @@
       <input
         type="number"
         [value]="recipeStep().getDuration()"
+        (input)="onDurationChange($event)"
         [attr.aria-label]="'Step ' + index() + ' duration in minutes'"
       />
       <span>min</span>
@@ -38,7 +41,7 @@
             min="0"
             step="any"
             [value]="ingredientAmount.getAmount()"
-            (input)="keepAmountNonNegative($event)"
+            (input)="onIngredientAmountChange($event, ingredientAmount)"
             [attr.aria-label]="
               ingredientAmount.getIngredient().getName() + ' amount for step ' + index()
             "
