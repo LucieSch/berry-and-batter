@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { RecipeStep } from '../../../..';
 import { RecipeStepView } from './recipe-step-view/recipe-step-view';
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -13,4 +13,10 @@ import { lucidePlus } from '@ng-icons/lucide';
 })
 export class PreparationPlanView {
   recipeSteps = input.required<RecipeStep[]>();
+
+  changed = output();
+
+  onChange() {
+    this.changed.emit();
+  }
 }

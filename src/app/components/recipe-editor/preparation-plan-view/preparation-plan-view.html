@@ -4,7 +4,7 @@
 </div>
 <div class="steps-scroll">
   @for (recipeStep of recipeSteps(); track recipeStep) {
-    <app-recipe-step-view [recipeStep]="recipeStep" [index]="$index + 1" />
+    <app-recipe-step-view [recipeStep]="recipeStep" [index]="$index + 1" (changed)="onChange()" />
   }
 </div>
 <div class="footer">

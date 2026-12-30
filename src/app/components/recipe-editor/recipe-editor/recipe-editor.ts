@@ -30,4 +30,11 @@ export class RecipeEditor {
     const recipeGenerationResult = this._recipeGeneratorService.recipeGenerationResult();
     return recipeGenerationResult?.recipe;
   });
+
+  onChange() {
+    const recipe = this.recipe();
+    if (!recipe) return;
+
+    this._recipeGeneratorService.updateRecipeGenerationResult(recipe);
+  }
 }

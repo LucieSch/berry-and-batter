@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { IngredientAmount, RecipeStep } from '../../../../..';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePencil } from '@ng-icons/lucide';
@@ -17,28 +17,34 @@ export class RecipeStepView {
   recipeStep = input.required<RecipeStep>();
   index = input.required<number>();
 
+  changed = output();
+
   onTitleChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     this._bakeryService.updateRecipeStep(this.recipeStep(), { title: input.value });
+    this.changed.emit();
   }
 
   onDescriptionChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     this._bakeryService.updateRecipeStep(this.recipeStep(), { description: input.value });
+    this.changed.emit();
   }
 
   onDurationChange(event: Event) {
     const duration = this.keepNonNegative(event);
 
     this._bakeryService.updateRecipeStep(this.recipeStep(), { duration: duration });
+    this.changed.emit();
   }
 
   onIngredientAmountChange(event: Event, ingredientAmount: IngredientAmount) {
     const amount = this.keepNonNegative(event);
 
     this._bakeryService.updateIngredientAmount(ingredientAmount, { amount: amount });
+    this.changed.emit();
   }
 
   private keepNonNegative(event: Event): number {
