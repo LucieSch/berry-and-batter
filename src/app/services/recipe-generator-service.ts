@@ -22,6 +22,37 @@ export class RecipeGeneratorService {
 
   readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
 
+  public reorderRecipeSteps(recipeSteps: RecipeStep[]) {
+    const current = this.recipeGenerationResult();
+
+    if (!current) {
+      throw new Error('Cannot reorder recipe steps when no recipe is currently being edited.');
+    }
+
+    const currentSteps = current.recipe.getRecipeSteps().elements();
+    if (
+      recipeSteps.length !== currentSteps.length ||
+      new Set(recipeSteps).size !== currentSteps.length ||
+      recipeSteps.some((recipeStep) => !currentSteps.includes(recipeStep))
+    ) {
+      throw new Error('Reordered recipe steps must contain every current step exactly once.');
+    }
+
+    const categoriesByStep = new Map(
+      current.recipeSteps.map((recipeStep, index) => [
+        recipeStep,
+        current.recipeStepCategories[index],
+      ]),
+    );
+    const reorderedCategories = recipeSteps.map((recipeStep) => categoriesByStep.get(recipeStep)!);
+
+    const modelSteps = current.recipe.getRecipeSteps();
+    modelSteps.clear();
+    modelSteps.addAll(recipeSteps);
+
+    this.updateRecipeGenerationResult(current.recipe, reorderedCategories);
+  }
+
   public addRecipeStep(recipe: Recipe, category: RecipeCategory) {
     const current = this.recipeGenerationResult();
 

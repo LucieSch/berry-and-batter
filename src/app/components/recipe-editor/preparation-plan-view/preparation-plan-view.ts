@@ -3,9 +3,16 @@ import { RecipeStep } from '../../../..';
 import { RecipeStepView } from './recipe-step-view/recipe-step-view';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus } from '@ng-icons/lucide';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragPlaceholder,
+  CdkDropList,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 
 @Component({
-  imports: [RecipeStepView, NgIcon],
+  imports: [RecipeStepView, NgIcon, CdkDropList, CdkDrag, CdkDragPlaceholder],
   selector: 'app-preparation-plan-view',
   providers: [provideIcons({ lucidePlus })],
   styleUrl: './preparation-plan-view.css',
@@ -22,6 +29,7 @@ export class PreparationPlanView {
 
   changed = output();
   addStep = output();
+  reordered = output<RecipeStep[]>();
 
   onChange() {
     this.changed.emit();
@@ -29,5 +37,13 @@ export class PreparationPlanView {
 
   addRecipeStep() {
     this.addStep.emit();
+  }
+
+  onStepDrop(event: CdkDragDrop<RecipeStep[]>) {
+    const steps = [...this.recipeSteps()];
+
+    moveItemInArray(steps, event.previousIndex, event.currentIndex);
+
+    this.reordered.emit(steps);
   }
 }

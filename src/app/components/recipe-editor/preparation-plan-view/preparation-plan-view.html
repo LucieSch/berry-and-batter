@@ -2,14 +2,21 @@
   <h3>Preparation plan</h3>
   <p>A clear path from first whisk to final flourish.</p>
 </div>
-<div class="steps-scroll">
+<div
+  class="steps-scroll"
+  cdkDropList
+  [cdkDropListData]="recipeSteps()"
+  (cdkDropListDropped)="onStepDrop($event)"
+>
   @for (step of stepViews(); track step.recipeStep) {
     <app-recipe-step-view
+      cdkDrag
       [recipeStep]="step.recipeStep"
       [ingredientAmounts]="step.ingredientAmounts"
       [index]="$index + 1"
       (changed)="onChange()"
     />
+    <div *cdkDragPlaceholder class="drag-placeholder"></div>
   }
 </div>
 <div class="footer">
