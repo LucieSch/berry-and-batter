@@ -13,8 +13,7 @@
       <tr>
         <td>{{ entry[0].getName() }}</td>
         <td>
-          <input type="number" [value]="entry[1].amount" />
-          <span>{{ entry[1].unit }}</span>
+          {{ entry[1].amount }} <span>{{ entry[1].unit }}</span>
         </td>
         <td>
           @for (category of entry[1].categories; track $index) {

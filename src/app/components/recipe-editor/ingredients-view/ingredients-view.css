@@ -95,25 +95,6 @@ td:nth-child(2) {
   white-space: nowrap;
 }
 
-td input {
-  width: 62px;
-  height: 28px;
-  box-sizing: border-box;
-  padding: var(--spacing-4) var(--spacing-8);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-8);
-  background: var(--surface-default);
-  color: var(--text-primary);
-  font: var(--font-caption);
-}
-
-td input:focus-visible {
-  border-radius: var(--radius-8);
-  background: var(--surface-selected);
-  outline: 2px solid var(--accent-pink);
-  outline-offset: 1px;
-}
-
 td span {
   margin-left: var(--spacing-4);
   color: var(--text-secondary);
