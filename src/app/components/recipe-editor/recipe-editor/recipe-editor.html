@@ -21,5 +21,9 @@
 </div>
 <div class="recipe-details">
   <app-ingredients-view [ingredients]="ingredients()" />
-  <app-preparation-plan-view [recipeSteps]="recipeSteps()" (changed)="onChange()" />
+  <app-preparation-plan-view
+    [recipeSteps]="recipeSteps()"
+    (changed)="onChange()"
+    (addStep)="onAddStep()"
+  />
 </div>

@@ -22,15 +22,29 @@ export class RecipeGeneratorService {
 
   readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
 
-  public updateRecipeGenerationResult(recipe: Recipe) {
+  public addRecipeStep(recipe: Recipe, category: RecipeCategory) {
+    const current = this.recipeGenerationResult();
+
+    if (!current || current.recipe !== recipe) {
+      throw new Error('Cannot add a step to a recipe that is not currently being edited.');
+    }
+
+    const step = this._bakeryService.createRecipeStep('New step', '', 0);
+    this._bakeryService.addRecipeStep(recipe, step);
+
+    this.updateRecipeGenerationResult(recipe, [...current.recipeStepCategories, category]);
+  }
+
+  public updateRecipeGenerationResult(recipe: Recipe, categories?: RecipeCategory[]) {
     const currentResult = this.recipeGenerationResult();
     const recipeSteps = recipe.getRecipeSteps().elements();
     const recipeStepCategories =
-      currentResult?.recipe === recipe
+      categories ??
+      (currentResult?.recipe === recipe
         ? currentResult.recipeStepCategories
         : this.getCategorizedRecipeSteps(
             this.collectRecipes(recipe.getProduces().elements()[0] as Cake),
-          ).map(({ category }) => category);
+          ).map(({ category }) => category));
 
     if (recipeSteps.length !== recipeStepCategories.length) {
       throw new Error('Recipe step categories do not match recipe steps.');

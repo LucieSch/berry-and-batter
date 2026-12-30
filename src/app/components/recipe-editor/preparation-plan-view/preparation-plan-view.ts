@@ -15,8 +15,13 @@ export class PreparationPlanView {
   recipeSteps = input.required<RecipeStep[]>();
 
   changed = output();
+  addStep = output();
 
   onChange() {
     this.changed.emit();
+  }
+
+  addRecipeStep() {
+    this.addStep.emit();
   }
 }

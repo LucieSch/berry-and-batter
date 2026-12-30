@@ -37,4 +37,11 @@ export class RecipeEditor {
 
     this._recipeGeneratorService.updateRecipeGenerationResult(recipe);
   }
+
+  onAddStep() {
+    const recipe = this.recipe();
+    if (!recipe) return;
+
+    this._recipeGeneratorService.addRecipeStep(recipe, 'General');
+  }
 }
