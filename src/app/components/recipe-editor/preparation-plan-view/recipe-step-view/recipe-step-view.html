@@ -29,6 +29,7 @@
         class="delete-button"
         type="button"
         [attr.aria-label]="'Delete recipe step ' + index()"
+        (click)="onDelete()"
       >
         <ng-icon name="lucideTrash"></ng-icon>
       </button>

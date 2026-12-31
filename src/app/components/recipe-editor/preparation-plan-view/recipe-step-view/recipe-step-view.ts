@@ -20,6 +20,7 @@ export class RecipeStepView {
   index = input.required<number>();
 
   changed = output();
+  deleted = output();
 
   onTitleChange(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -47,6 +48,10 @@ export class RecipeStepView {
 
     this._bakeryService.updateIngredientAmount(ingredientAmount, { amount: amount });
     this.changed.emit();
+  }
+
+  onDelete() {
+    this.deleted.emit();
   }
 
   private keepNonNegative(event: Event): number {

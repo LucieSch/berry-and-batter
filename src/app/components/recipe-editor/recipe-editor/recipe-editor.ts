@@ -46,6 +46,13 @@ export class RecipeEditor {
     this._recipeGeneratorService.addRecipeStep(recipe, 'General');
   }
 
+  onDeleteStep(step: RecipeStep) {
+    const recipe = this.recipe();
+    if (!recipe) return;
+
+    this._recipeGeneratorService.removeRecipeStep(recipe, step);
+  }
+
   onRecipeStepsReordered(steps: RecipeStep[]) {
     this._recipeGeneratorService.reorderRecipeSteps(steps);
   }

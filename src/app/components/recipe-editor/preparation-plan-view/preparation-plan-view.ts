@@ -29,6 +29,7 @@ export class PreparationPlanView {
 
   changed = output();
   addStep = output();
+  deleteStep = output<RecipeStep>();
   reordered = output<RecipeStep[]>();
 
   onChange() {
@@ -45,5 +46,9 @@ export class PreparationPlanView {
     moveItemInArray(steps, event.previousIndex, event.currentIndex);
 
     this.reordered.emit(steps);
+  }
+
+  onDelete(step: RecipeStep) {
+    this.deleteStep.emit(step);
   }
 }

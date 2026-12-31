@@ -87,6 +87,25 @@ export class RecipeGeneratorService {
     this.updateRecipeGenerationResult(recipe, [...current.recipeStepCategories, category]);
   }
 
+  public removeRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
+    const current = this.recipeGenerationResult();
+
+    if (!current || current.recipe !== recipe) {
+      throw new Error('Cannot delete a step from a recipe that is not currently being edited.');
+    }
+
+    const stepIndex = current.recipeSteps.indexOf(recipeStep);
+    if (stepIndex === -1) return;
+
+    const remainingCategories = [
+      ...current.recipeStepCategories.slice(0, stepIndex),
+      ...current.recipeStepCategories.slice(stepIndex + 1),
+    ];
+
+    this._bakeryService.removeRecipeStep(recipe, recipeStep);
+    this.updateRecipeGenerationResult(recipe, remainingCategories);
+  }
+
   public updateRecipeGenerationResult(recipe: Recipe, categories?: RecipeCategory[]) {
     const currentResult = this.recipeGenerationResult();
     const recipeSteps = recipe.getRecipeSteps().elements();
@@ -139,9 +158,10 @@ export class RecipeGeneratorService {
     });
     this._bakeryService.linkRecipeToProduct(recipe, cake);
 
+    const recipeStepsCopy = recipe.getRecipeSteps().elements();
     const result = {
       ingredients,
-      recipeSteps,
+      recipeSteps: recipeStepsCopy,
       recipeStepCategories,
       recipe,
     };

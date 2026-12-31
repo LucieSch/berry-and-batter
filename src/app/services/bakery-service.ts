@@ -310,6 +310,11 @@ export class BakeryService {
     }
   }
 
+  public removeRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
+    recipe.getRecipeSteps().remove(recipeStep);
+    this.notifyRecipesChanged();
+  }
+
   public addRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
     recipe.getRecipeSteps().add(recipeStep);
     this.notifyRecipesChanged();

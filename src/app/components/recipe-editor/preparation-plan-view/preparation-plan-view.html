@@ -15,6 +15,7 @@
       [ingredientAmounts]="step.ingredientAmounts"
       [index]="$index + 1"
       (changed)="onChange()"
+      (deleted)="onDelete(step.recipeStep)"
     />
     <div *cdkDragPlaceholder class="drag-placeholder"></div>
   }

@@ -25,6 +25,7 @@
     [recipeSteps]="recipeSteps()"
     (changed)="onChange()"
     (addStep)="onAddStep()"
+    (deleteStep)="onDeleteStep($event)"
     (reordered)="onRecipeStepsReordered($event)"
   />
 </div>
