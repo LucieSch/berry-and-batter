@@ -22,7 +22,7 @@ export class RecipeGeneratorService {
 
   readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
 
-  public deleteIngredient(ingredient: Ingredient) {
+  public deleteIngredient(ingredient: Ingredient, unit: string) {
     const current = this.recipeGenerationResult();
 
     if (!current) {
@@ -33,7 +33,10 @@ export class RecipeGeneratorService {
     currentSteps.forEach((recipeStep) => {
       const ingredientAmounts = this._bakeryService
         .getIngredients(recipeStep)
-        .filter((ingredientAmount) => ingredientAmount.getIngredient() == ingredient);
+        .filter(
+          (ingredientAmount) =>
+            ingredientAmount.getIngredient() == ingredient && ingredientAmount.getUnit() === unit,
+        );
 
       ingredientAmounts.forEach((ingredientAmount) =>
         this._bakeryService.removeIngredientAmountFromRecipeStep(recipeStep, ingredientAmount),
@@ -224,16 +227,23 @@ export class RecipeGeneratorService {
     for (const { recipeStep, category } of categorizedRecipeSteps) {
       for (const ingredientAmount of recipeStep.getIngredients().elements()) {
         const ingredient = ingredientAmount.getIngredient();
-        const prevEntry = recipeIngredients.get(ingredient);
+        const unit = ingredientAmount.getUnit();
 
-        const unit = prevEntry?.unit ?? ingredientAmount.getUnit();
-        if (unit !== ingredientAmount.getUnit()) console.log('different units'); // Potentially do conversions for different units
+        let amountsByUnit = recipeIngredients.get(ingredient);
+        if (!amountsByUnit) {
+          amountsByUnit = new Map();
+          recipeIngredients.set(ingredient, amountsByUnit);
+        }
 
-        const amount = (prevEntry?.amount ?? 0) + ingredientAmount.getAmount();
-        const ingredientCategories = prevEntry?.categories ?? new Set<RecipeCategory>();
-        ingredientCategories.add(category);
+        const previous = amountsByUnit.get(unit);
+        const categories = previous?.categories ?? new Set<RecipeCategory>();
+        categories.add(category);
 
-        recipeIngredients.set(ingredient, { amount, unit, categories: ingredientCategories });
+        amountsByUnit.set(unit, {
+          amount: (previous?.amount ?? 0) + ingredientAmount.getAmount(),
+          unit,
+          categories,
+        });
       }
     }
     return recipeIngredients;

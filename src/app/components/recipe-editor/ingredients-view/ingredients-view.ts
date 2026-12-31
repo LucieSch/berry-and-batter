@@ -18,7 +18,7 @@ export class IngredientsView {
 
   ingredients = input.required<RecipeIngredients>();
 
-  deleted = output<Ingredient>();
+  deleted = output<{ ingredient: Ingredient; unit: string }>();
 
   openDialog() {
     this._dialog.open(IngredientDialog, {
@@ -28,7 +28,7 @@ export class IngredientsView {
     });
   }
 
-  deleteIngredient(ingredient: Ingredient) {
-    this.deleted.emit(ingredient);
+  deleteIngredient(ingredient: Ingredient, unit: string) {
+    this.deleted.emit({ ingredient, unit });
   }
 }

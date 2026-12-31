@@ -57,8 +57,8 @@ export class RecipeEditor {
     this._recipeGeneratorService.reorderRecipeSteps(steps);
   }
 
-  onIngredientDeleted(ingredient: Ingredient) {
-    this._recipeGeneratorService.deleteIngredient(ingredient);
+  onIngredientDeleted(value: { ingredient: Ingredient; unit: string }) {
+    this._recipeGeneratorService.deleteIngredient(value.ingredient, value.unit);
   }
 
   onDeleteIngredientAmount(value: { ingredientAmount: IngredientAmount; recipeStep: RecipeStep }) {

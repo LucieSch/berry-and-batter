@@ -10,31 +10,33 @@
       <th>USED IN</th>
       <th aria-label="Actions"></th>
     </tr>
-    @for (entry of ingredients().entries(); track entry[0]) {
-      <tr>
-        <td>{{ entry[0].getName() }}</td>
-        <td>
-          {{ entry[1].amount }} <span>{{ entry[1].unit }}</span>
-        </td>
-        <td>
-          @for (category of entry[1].categories; track $index) {
-            {{ category }}
-            @if (!$last) {
-              +
+    @for (ingredientEntry of ingredients().entries(); track ingredientEntry[0]) {
+      @for (unitEntry of ingredientEntry[1].entries(); track unitEntry[0]) {
+        <tr>
+          <td>{{ ingredientEntry[0].getName() }}</td>
+          <td>
+            {{ unitEntry[1].amount }} <span>{{ unitEntry[1].unit }}</span>
+          </td>
+          <td>
+            @for (category of unitEntry[1].categories; track $index) {
+              {{ category }}
+              @if (!$last) {
+                +
+              }
             }
-          }
-        </td>
-        <td class="actions-cell">
-          <button
-            class="delete-button"
-            type="button"
-            [attr.aria-label]="'Delete ' + entry[0].getName()"
-            (click)="deleteIngredient(entry[0])"
-          >
-            <ng-icon name="lucideTrash"></ng-icon>
-          </button>
-        </td>
-      </tr>
+          </td>
+          <td class="actions-cell">
+            <button
+              class="delete-button"
+              type="button"
+              [attr.aria-label]="'Delete ' + ingredientEntry[0].getName()"
+              (click)="deleteIngredient(ingredientEntry[0], unitEntry[0])"
+            >
+              <ng-icon name="lucideTrash"></ng-icon>
+            </button>
+          </td>
+        </tr>
+      }
     }
   </table>
 </div>
