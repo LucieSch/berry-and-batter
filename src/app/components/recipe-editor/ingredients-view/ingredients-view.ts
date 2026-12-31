@@ -1,14 +1,14 @@
 import { Component, inject, input } from '@angular/core';
 import { RecipeIngredients } from '../../../models/recipe-generation';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus } from '@ng-icons/lucide';
+import { lucidePlus, lucideTrash } from '@ng-icons/lucide';
 import { IngredientDialog } from '../ingredient-dialog/ingredient-dialog';
 import { Dialog } from '@angular/cdk/dialog';
 
 @Component({
   imports: [NgIcon],
   selector: 'app-ingredients-view',
-  providers: [provideIcons({ lucidePlus })],
+  providers: [provideIcons({ lucidePlus, lucideTrash })],
   styleUrl: './ingredients-view.css',
   templateUrl: './ingredients-view.html',
 })

@@ -41,7 +41,7 @@ p {
 table {
   width: 100%;
   border-spacing: 0;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 th {
@@ -54,17 +54,22 @@ th {
 
 th:first-child,
 td:first-child {
-  width: 55%;
+  width: 38%;
 }
 
 th:nth-child(2),
 td:nth-child(2) {
-  width: 22%;
+  width: 20%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+  width: 1%;
 }
 
 th:last-child,
 td:last-child {
-  width: 23%;
+  width: 1%;
 }
 
 td {
@@ -95,6 +100,10 @@ td:nth-child(2) {
   white-space: nowrap;
 }
 
+td:nth-child(3) {
+  white-space: nowrap;
+}
+
 td span {
   margin-left: var(--spacing-4);
   color: var(--text-secondary);
@@ -102,6 +111,37 @@ td span {
 
 td:last-child {
   color: var(--text-secondary);
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.delete-button {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.delete-button ng-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.delete-button:hover {
+  background: var(--surface-selected);
+}
+
+.delete-button:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 1px;
 }
 
 .footer {

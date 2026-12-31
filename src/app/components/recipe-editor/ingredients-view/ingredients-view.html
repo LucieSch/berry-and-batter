@@ -8,6 +8,7 @@
       <th>INGREDIENT</th>
       <th>QUANTITY</th>
       <th>USED IN</th>
+      <th aria-label="Actions"></th>
     </tr>
     @for (entry of ingredients().entries(); track entry[0]) {
       <tr>
@@ -22,6 +23,15 @@
               +
             }
           }
+        </td>
+        <td class="actions-cell">
+          <button
+            class="delete-button"
+            type="button"
+            [attr.aria-label]="'Delete ' + entry[0].getName()"
+          >
+            <ng-icon name="lucideTrash"></ng-icon>
+          </button>
         </td>
       </tr>
     }
