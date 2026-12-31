@@ -1,14 +1,14 @@
 import { Component, inject, input, output } from '@angular/core';
 import { IngredientAmount, RecipeStep } from '../../../../..';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideGrip } from '@ng-icons/lucide';
+import { lucideGrip, lucideTrash } from '@ng-icons/lucide';
 import { BakeryService } from '../../../../services/bakery-service';
 import { CdkDragHandle } from '@angular/cdk/drag-drop';
 
 @Component({
   imports: [NgIcon, CdkDragHandle],
   selector: 'app-recipe-step-view',
-  providers: [provideIcons({ lucideGrip })],
+  providers: [provideIcons({ lucideGrip, lucideTrash })],
   styleUrl: './recipe-step-view.css',
   templateUrl: './recipe-step-view.html',
 })

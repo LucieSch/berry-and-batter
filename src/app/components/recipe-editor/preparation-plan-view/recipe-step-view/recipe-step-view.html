@@ -24,9 +24,18 @@
       />
       <span>min</span>
     </label>
-    <button class="drag-handle" cdkDragHandle aria-label="Reorder recipe step">
-      <ng-icon name="lucideGrip"></ng-icon>
-    </button>
+    <div class="step-actions">
+      <button
+        class="delete-button"
+        type="button"
+        [attr.aria-label]="'Delete recipe step ' + index()"
+      >
+        <ng-icon name="lucideTrash"></ng-icon>
+      </button>
+      <button class="drag-handle" type="button" cdkDragHandle aria-label="Reorder recipe step">
+        <ng-icon name="lucideGrip"></ng-icon>
+      </button>
+    </div>
   </div>
 
   <details class="step-ingredients">
@@ -49,6 +58,13 @@
             "
           />
           <span class="ingredient-unit">{{ ingredientAmount.getUnit() }}</span>
+          <button
+            class="delete-button"
+            type="button"
+            [attr.aria-label]="'Delete ' + ingredientAmount.getIngredient().getName()"
+          >
+            <ng-icon name="lucideTrash"></ng-icon>
+          </button>
         </div>
       } @empty {
         <p class="empty-ingredients">No ingredients assigned to this step.</p>
