@@ -20,7 +20,7 @@
   <span>Made from your selected layers. Everything below is editable - make it yours.</span>
 </div>
 <div class="recipe-details">
-  <app-ingredients-view [ingredients]="ingredients()" />
+  <app-ingredients-view [ingredients]="ingredients()" (deleted)="onIngredientDeleted($event)" />
   <app-preparation-plan-view
     [recipeSteps]="recipeSteps()"
     (changed)="onChange()"

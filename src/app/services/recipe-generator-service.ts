@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Cake, CakeBakingPackage, Recipe, RecipeStep } from '../..';
+import { Cake, CakeBakingPackage, Ingredient, Recipe, RecipeStep } from '../..';
 import {
   CakeRecipes,
   RecipeCategory,
@@ -21,6 +21,27 @@ export class RecipeGeneratorService {
   private _bakeryService = inject(BakeryService);
 
   readonly recipeGenerationResult = signal<RecipeGenerationResult | undefined>(undefined);
+
+  public deleteIngredient(ingredient: Ingredient) {
+    const current = this.recipeGenerationResult();
+
+    if (!current) {
+      throw new Error('Cannot delete ingredients when no recipe is currently being edited.');
+    }
+
+    const currentSteps = current.recipe.getRecipeSteps().elements();
+    currentSteps.forEach((recipeStep) => {
+      const ingredientAmounts = this._bakeryService
+        .getIngredients(recipeStep)
+        .filter((ingredientAmount) => ingredientAmount.getIngredient() == ingredient);
+
+      ingredientAmounts.forEach((ingredientAmount) =>
+        this._bakeryService.removeIngredientAmountFromRecipeStep(recipeStep, ingredientAmount),
+      );
+    });
+
+    this.updateRecipeGenerationResult(current.recipe);
+  }
 
   public reorderRecipeSteps(recipeSteps: RecipeStep[]) {
     const current = this.recipeGenerationResult();

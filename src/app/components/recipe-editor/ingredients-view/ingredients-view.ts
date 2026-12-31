@@ -1,9 +1,10 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { RecipeIngredients } from '../../../models/recipe-generation';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus, lucideTrash } from '@ng-icons/lucide';
 import { IngredientDialog } from '../ingredient-dialog/ingredient-dialog';
 import { Dialog } from '@angular/cdk/dialog';
+import { Ingredient } from '../../../..';
 
 @Component({
   imports: [NgIcon],
@@ -17,11 +18,17 @@ export class IngredientsView {
 
   ingredients = input.required<RecipeIngredients>();
 
+  deleted = output<Ingredient>();
+
   openDialog() {
     this._dialog.open(IngredientDialog, {
       width: '400px',
       hasBackdrop: true,
       ariaLabel: 'Ingredient Addition Dialog',
     });
+  }
+
+  deleteIngredient(ingredient: Ingredient) {
+    this.deleted.emit(ingredient);
   }
 }

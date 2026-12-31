@@ -301,6 +301,15 @@ export class BakeryService {
     return ingredientAmount;
   }
 
+  public removeIngredientAmountFromRecipeStep(
+    recipeStep: RecipeStep,
+    ingredientAmount: IngredientAmount,
+  ) {
+    if (recipeStep.getIngredients().remove(ingredientAmount)) {
+      this.notifyRecipesChanged();
+    }
+  }
+
   public addRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
     recipe.getRecipeSteps().add(recipeStep);
     this.notifyRecipesChanged();
