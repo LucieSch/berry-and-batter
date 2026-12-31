@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { RecipeStep } from '../../../..';
+import { IngredientAmount, RecipeStep } from '../../../..';
 import { RecipeStepView } from './recipe-step-view/recipe-step-view';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus } from '@ng-icons/lucide';
@@ -30,6 +30,7 @@ export class PreparationPlanView {
   changed = output();
   addStep = output();
   deleteStep = output<RecipeStep>();
+  deleteIngredientAmount = output<{ ingredientAmount: IngredientAmount; recipeStep: RecipeStep }>();
   reordered = output<RecipeStep[]>();
 
   onChange() {
@@ -50,5 +51,9 @@ export class PreparationPlanView {
 
   onDelete(step: RecipeStep) {
     this.deleteStep.emit(step);
+  }
+
+  onDeleteIngredientAmount(ingredientAmount: IngredientAmount, recipeStep: RecipeStep) {
+    this.deleteIngredientAmount.emit({ ingredientAmount, recipeStep });
   }
 }

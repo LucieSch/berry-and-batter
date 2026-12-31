@@ -63,6 +63,7 @@
             class="delete-button"
             type="button"
             [attr.aria-label]="'Delete ' + ingredientAmount.getIngredient().getName()"
+            (click)="onDeleteIngredientAmount(ingredientAmount)"
           >
             <ng-icon name="lucideTrash"></ng-icon>
           </button>

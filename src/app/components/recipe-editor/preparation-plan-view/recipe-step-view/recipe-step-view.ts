@@ -21,6 +21,7 @@ export class RecipeStepView {
 
   changed = output();
   deleted = output();
+  deletedIngredientAmount = output<IngredientAmount>();
 
   onTitleChange(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -52,6 +53,10 @@ export class RecipeStepView {
 
   onDelete() {
     this.deleted.emit();
+  }
+
+  onDeleteIngredientAmount(ingredientAmount: IngredientAmount) {
+    this.deletedIngredientAmount.emit(ingredientAmount);
   }
 
   private keepNonNegative(event: Event): number {

@@ -5,7 +5,7 @@ import { RecipeOverview } from '../recipe-overview/recipe-overview';
 import { IngredientsView } from '../ingredients-view/ingredients-view';
 import { PreparationPlanView } from '../preparation-plan-view/preparation-plan-view';
 import { RecipeGeneratorService } from '../../../services/recipe-generator-service';
-import { Ingredient, RecipeStep } from '../../../..';
+import { Ingredient, IngredientAmount, RecipeStep } from '../../../..';
 
 @Component({
   imports: [NgIcon, RecipeOverview, IngredientsView, PreparationPlanView],
@@ -59,5 +59,9 @@ export class RecipeEditor {
 
   onIngredientDeleted(ingredient: Ingredient) {
     this._recipeGeneratorService.deleteIngredient(ingredient);
+  }
+
+  onDeleteIngredientAmount(value: { ingredientAmount: IngredientAmount; recipeStep: RecipeStep }) {
+    this._recipeGeneratorService.deleteIngredientAmount(value.ingredientAmount, value.recipeStep);
   }
 }

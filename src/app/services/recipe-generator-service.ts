@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { Cake, CakeBakingPackage, Ingredient, Recipe, RecipeStep } from '../..';
+import { Cake, CakeBakingPackage, Ingredient, IngredientAmount, Recipe, RecipeStep } from '../..';
 import {
   CakeRecipes,
   RecipeCategory,
@@ -40,6 +40,17 @@ export class RecipeGeneratorService {
       );
     });
 
+    this.updateRecipeGenerationResult(current.recipe);
+  }
+
+  public deleteIngredientAmount(ingredientAmount: IngredientAmount, recipeStep: RecipeStep) {
+    const current = this.recipeGenerationResult();
+
+    if (!current) {
+      throw new Error('Cannot delete ingredient when no recipe is currently being edited.');
+    }
+
+    this._bakeryService.removeIngredientAmountFromRecipeStep(recipeStep, ingredientAmount);
     this.updateRecipeGenerationResult(current.recipe);
   }
 
