@@ -12,6 +12,7 @@ describe('RecipeOverview', () => {
 
     fixture = TestBed.createComponent(RecipeOverview);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('recipe', undefined);
     await fixture.whenStable();
   });
 
