@@ -5,7 +5,7 @@ import {
   lucideBookOpen,
   lucideCake,
   lucideCircleHelp,
-  lucideMicrowave,
+  lucideLayers,
   lucideSparkles,
 } from '@ng-icons/lucide';
 
@@ -15,7 +15,7 @@ import {
     provideIcons({
       lucideCake,
       lucideBookOpen,
-      lucideMicrowave,
+      lucideLayers,
       lucideCircleHelp,
       lucideSparkles,
     }),
