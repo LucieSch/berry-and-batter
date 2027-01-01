@@ -305,14 +305,19 @@ export class BakeryService {
     recipeStep: RecipeStep,
     ingredientAmount: IngredientAmount,
   ) {
-    if (recipeStep.getIngredients().remove(ingredientAmount)) {
+    const ingredients = recipeStep.getIngredients();
+    if (ingredients.contains(ingredientAmount)) {
+      ingredients.remove(ingredientAmount);
       this.notifyRecipesChanged();
     }
   }
 
   public removeRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
-    recipe.getRecipeSteps().remove(recipeStep);
-    this.notifyRecipesChanged();
+    const recipeSteps = recipe.getRecipeSteps();
+    if (recipeSteps.contains(recipeStep)) {
+      recipeSteps.remove(recipeStep);
+      this.notifyRecipesChanged();
+    }
   }
 
   public addRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {

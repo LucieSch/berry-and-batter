@@ -120,6 +120,10 @@ describe('BakeryService', () => {
     expect(service.decorations().map((product) => product.getName())).toEqual([
       'Simple decoration',
     ]);
+    expect(service.ingredients().map((ingredient) => ingredient.getName())).toEqual([
+      'Sugar',
+      'Flour',
+    ]);
 
     const [recipe] = service.recipes();
     expect(recipe.getName()).toBe('Simple recipe');
@@ -192,6 +196,47 @@ describe('BakeryService', () => {
     expect(amount.getIngredient()).toBe(flour);
     expect(amount.getAmount()).toBe(200);
     expect(amount.getUnit()).toBe('g');
+  });
+
+  it('removes an ingredient amount and notifies recipe collection consumers', () => {
+    const recipe = service.recipes()[0];
+    const recipeStep = service.getRecipeSteps(recipe)[0];
+    const ingredientAmount = service.getIngredients(recipeStep)[0];
+    const previousRecipes = service.recipes();
+
+    service.removeIngredientAmountFromRecipeStep(recipeStep, ingredientAmount);
+
+    expect(service.getIngredients(recipeStep)).toEqual([]);
+    expect(service.recipes()).not.toBe(previousRecipes);
+  });
+
+  it('removes a recipe step and notifies recipe collection consumers', () => {
+    const recipe = service.recipes()[0];
+    const recipeStep = service.getRecipeSteps(recipe)[0];
+    const previousRecipes = service.recipes();
+
+    service.removeRecipeStep(recipe, recipeStep);
+
+    expect(service.getRecipeSteps(recipe)).toEqual([]);
+    expect(service.recipes()).not.toBe(previousRecipes);
+  });
+
+  it('copies recipe steps and their ingredient amounts without sharing mutable amounts', () => {
+    const sourceRecipe = service.recipes()[0];
+    const sourceStep = service.getRecipeSteps(sourceRecipe)[0];
+    const sourceAmount = service.getIngredients(sourceStep)[0];
+
+    const copy = service.copyRecipeStep(sourceStep);
+    const [copiedAmount] = service.getIngredients(copy);
+
+    expect(copy).not.toBe(sourceStep);
+    expect(copy.getTitle()).toBe(sourceStep.getTitle());
+    expect(copy.getDescription()).toBe(sourceStep.getDescription());
+    expect(copy.getDuration()).toBe(sourceStep.getDuration());
+    expect(copiedAmount).not.toBe(sourceAmount);
+    expect(copiedAmount.getIngredient()).toBe(sourceAmount.getIngredient());
+    expect(copiedAmount.getAmount()).toBe(sourceAmount.getAmount());
+    expect(copiedAmount.getUnit()).toBe(sourceAmount.getUnit());
   });
 
   it('links recipes to products', () => {
