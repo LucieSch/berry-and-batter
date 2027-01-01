@@ -1,6 +1,6 @@
 <div class="stepper">
   @for (step of steps(); track $index; let i = $index) {
-    <div class="step">
+    <div class="step" [class.completed]="i < currentStep()" [class.active]="i === currentStep()">
       <div class="step-header">
         <div class="step-circle">
           @if (i >= currentStep()) {

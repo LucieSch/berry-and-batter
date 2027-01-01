@@ -1,11 +1,20 @@
 .stepper {
   display: flex;
   width: 100%;
+  min-height: 80px;
+  box-sizing: border-box;
   align-items: flex-start;
+  padding: 20px var(--spacing-24) 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-16);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-warm-sm);
 }
 
 .step {
+  position: relative;
   flex: 1;
+  min-width: 0;
   text-align: center;
 }
 
@@ -13,16 +22,69 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-height: 24px;
 }
 
 .step-circle {
   display: flex;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  background: var(--border-default);
+  color: var(--text-secondary);
+  font: 600 var(--typography-12) / 1 var(--family-body);
 }
 
 .step-line {
   flex: 1;
   height: 2px;
-  background-color: black;
+  margin: 0 10px;
+  background: var(--border-default);
+}
+
+.step.completed .step-circle {
+  background: color-mix(in srgb, var(--accent-leaf) 35%, var(--surface-default));
+  color: var(--status-success);
+}
+
+.step.completed .step-line {
+  background: var(--accent-leaf);
+}
+
+.step.active .step-circle {
+  background: var(--action-primary);
+  color: var(--surface-default);
+}
+
+.step.active .step-line {
+  background: var(--accent-pink);
+}
+
+.step-circle ng-icon {
+  width: 14px;
+  height: 14px;
+  --ng-icon__stroke-width: 2.2;
+}
+
+.step-label {
+  position: absolute;
+  top: 30px;
+  left: 12px;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  transform: translateX(-50%);
+  padding: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step.active .step-label {
+  color: var(--action-primary);
+  font-weight: 600;
 }
