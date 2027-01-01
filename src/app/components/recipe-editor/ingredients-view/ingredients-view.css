@@ -1,0 +1,179 @@
+:host {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-16) var(--spacing-16) 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-warm-sm);
+  overflow: hidden;
+}
+
+.section-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-default);
+}
+
+h3 {
+  margin: 0 var(--spacing-8);
+  color: var(--text-primary);
+  font: var(--font-section);
+}
+
+p {
+  margin: var(--spacing-4) var(--spacing-8) var(--spacing-16);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+}
+
+.table-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+th {
+  padding: 0 var(--spacing-8) var(--spacing-8);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  font-weight: 400;
+  text-align: left;
+}
+
+th:first-child,
+td:first-child {
+  width: 38%;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+  width: 20%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+  width: 1%;
+}
+
+th:last-child,
+td:last-child {
+  width: 1%;
+}
+
+td {
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 var(--spacing-8);
+  color: var(--text-primary);
+  font: var(--font-caption);
+  vertical-align: middle;
+}
+
+tbody tr:nth-child(odd),
+table > tr:nth-child(even) {
+  background: var(--background-canvas);
+}
+
+tbody tr:nth-child(odd) td:first-child,
+table > tr:nth-child(even) td:first-child {
+  border-radius: var(--radius-8) 0 0 var(--radius-8);
+}
+
+tbody tr:nth-child(odd) td:last-child,
+table > tr:nth-child(even) td:last-child {
+  border-radius: 0 var(--radius-8) var(--radius-8) 0;
+}
+
+td:nth-child(2) {
+  white-space: nowrap;
+}
+
+td:nth-child(3) {
+  white-space: nowrap;
+}
+
+td span {
+  margin-left: var(--spacing-4);
+  color: var(--text-secondary);
+}
+
+td:last-child {
+  color: var(--text-secondary);
+}
+
+.actions-cell {
+  text-align: center;
+}
+
+.delete-button {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.delete-button ng-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.delete-button:hover {
+  background: var(--surface-selected);
+}
+
+.delete-button:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 1px;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin: 0 calc(-1 * var(--spacing-16)) 0;
+  padding: var(--spacing-8) var(--spacing-16) var(--spacing-12);
+  background: var(--surface-default);
+}
+
+.footer button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-primary);
+  font: var(--font-button);
+  cursor: pointer;
+}
+
+.footer button ng-icon {
+  color: var(--text-primary);
+}
+
+.footer button:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 2px;
+}

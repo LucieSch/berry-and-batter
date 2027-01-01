@@ -121,6 +121,16 @@ export class BakeryService {
     ),
   );
 
+  /*
+   * Computed signal to filter and return only the ingredients from the bakery's products.
+   */
+  readonly ingredients = computed(() =>
+    this._products().filter(
+      (product): product is Ingredient =>
+        product.eClass().getClassifierId() === CakeBakingPackage.INGREDIENT,
+    ),
+  );
+
   constructor() {
     // Initialize the bakery with the predefined components
     this.initializeBakery();
@@ -291,6 +301,25 @@ export class BakeryService {
     return ingredientAmount;
   }
 
+  public removeIngredientAmountFromRecipeStep(
+    recipeStep: RecipeStep,
+    ingredientAmount: IngredientAmount,
+  ) {
+    const ingredients = recipeStep.getIngredients();
+    if (ingredients.contains(ingredientAmount)) {
+      ingredients.remove(ingredientAmount);
+      this.notifyRecipesChanged();
+    }
+  }
+
+  public removeRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
+    const recipeSteps = recipe.getRecipeSteps();
+    if (recipeSteps.contains(recipeStep)) {
+      recipeSteps.remove(recipeStep);
+      this.notifyRecipesChanged();
+    }
+  }
+
   public addRecipeStep(recipe: Recipe, recipeStep: RecipeStep) {
     recipe.getRecipeSteps().add(recipeStep);
     this.notifyRecipesChanged();
@@ -422,6 +451,26 @@ export class BakeryService {
     if (updates.duration !== undefined) {
       recipeStep.setDuration(updates.duration);
     }
+  }
+
+  public copyRecipeStep(recipeStep: RecipeStep): RecipeStep {
+    const copy = this.createRecipeStep(
+      recipeStep.getTitle(),
+      recipeStep.getDescription(),
+      recipeStep.getDuration(),
+    );
+
+    for (const ingredientAmount of recipeStep.getIngredients()) {
+      const ingredientCopy = this.createIngredientAmount(
+        ingredientAmount.getIngredient(),
+        ingredientAmount.getAmount(),
+        ingredientAmount.getUnit(),
+      );
+
+      this.addIngredientToRecipeStep(copy, ingredientCopy);
+    }
+
+    return copy;
   }
 
   private notifyRecipesChanged() {

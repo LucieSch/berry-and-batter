@@ -1,0 +1,118 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  box-sizing: border-box;
+  height: 100vh;
+  padding: var(--spacing-32);
+  overflow: hidden;
+}
+
+:host > * {
+  width: 100%;
+  max-width: 1152px;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  margin-bottom: var(--spacing-8);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font: var(--font-page);
+}
+
+.header p {
+  margin: var(--spacing-4) 0 0;
+  color: var(--text-secondary);
+  font: var(--font-body);
+}
+
+.header > div:last-child {
+  display: flex;
+  gap: var(--spacing-24);
+}
+
+.header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: var(--font-button);
+  cursor: pointer;
+}
+
+.header button:first-child {
+  border-color: var(--border-default);
+  background: var(--surface-default);
+  color: var(--text-primary);
+}
+
+.header button:last-child {
+  background: var(--action-primary);
+  color: var(--surface-default);
+}
+
+.header button:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 2px;
+}
+
+:host > div:nth-child(3) {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--accent-leaf) 20%, var(--surface-default));
+  color: var(--status-success);
+  font: var(--font-label);
+}
+
+.recipe-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.0435fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--spacing-24);
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--spacing-4);
+}
+
+@media (max-width: 980px) {
+  :host {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--spacing-16);
+  }
+
+  .header > div:last-child {
+    flex-wrap: wrap;
+    gap: var(--spacing-8);
+  }
+
+  .recipe-details {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 320px;
+    flex: none;
+  }
+}

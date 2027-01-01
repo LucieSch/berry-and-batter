@@ -1,0 +1,32 @@
+<div class="header">
+  <div>
+    <h2>Your Cake Recipe</h2>
+    <p>Your design, translated into a little baking magic.</p>
+  </div>
+  <div>
+    <button>
+      <ng-icon name="lucideArrowLeft"></ng-icon>
+      Back to designer
+    </button>
+    <button>
+      Start Baking Simulation
+      <ng-icon name="lucideArrowRight"></ng-icon>
+    </button>
+  </div>
+</div>
+<app-recipe-overview [recipe]="recipe()" />
+<div>
+  <ng-icon name="lucideSparkles"></ng-icon>
+  <span>Made from your selected layers. Everything below is editable - make it yours.</span>
+</div>
+<div class="recipe-details">
+  <app-ingredients-view [ingredients]="ingredients()" (deleted)="onIngredientDeleted($event)" />
+  <app-preparation-plan-view
+    [recipeSteps]="recipeSteps()"
+    (changed)="onChange()"
+    (addStep)="onAddStep()"
+    (deleteStep)="onDeleteStep($event)"
+    (reordered)="onRecipeStepsReordered($event)"
+    (deleteIngredientAmount)="onDeleteIngredientAmount($event)"
+  />
+</div>

@@ -9,7 +9,7 @@ export interface TierRecipes {
 
 export type CakeRecipes = Map<CakeTier, TierRecipes>;
 
-export type RecipeCategory = 'Sponges' | 'Fillings' | 'Covers' | 'Decorations';
+export type RecipeCategory = 'Sponges' | 'Fillings' | 'Covers' | 'Decorations' | 'General';
 
 export interface Amount {
   amount: number;
@@ -17,10 +17,11 @@ export interface Amount {
   categories: Set<RecipeCategory>;
 }
 
-export type RecipeIngredients = Map<Ingredient, Amount>;
+export type RecipeIngredients = Map<Ingredient, Map<string, Amount>>;
 
 export interface RecipeGenerationResult {
   ingredients: RecipeIngredients;
   recipeSteps: RecipeStep[];
+  recipeStepCategories: RecipeCategory[];
   recipe: Recipe;
 }

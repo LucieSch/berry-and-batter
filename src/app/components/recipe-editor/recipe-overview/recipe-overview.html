@@ -1,0 +1,13 @@
+<div class="overview">
+  <div class="details-container">
+    <div>
+      <input type="text" [value]="recipe()?.getName() ?? ''" (input)="onNameChange($event)" />
+      <ng-icon name="lucidePencil"></ng-icon>
+    </div>
+    <span>{{ recipeDetails() }}</span>
+  </div>
+  <div class="time-container">
+    <span>{{ estimatedTime() }} min</span>
+    <span>Estimated time</span>
+  </div>
+</div>

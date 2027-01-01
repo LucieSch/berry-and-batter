@@ -1,0 +1,232 @@
+:host {
+  display: block;
+}
+
+.recipe-step-container {
+  box-sizing: border-box;
+  padding: var(--spacing-12);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-default);
+  box-shadow: var(--shadow-warm-sm);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-cream);
+  color: var(--action-primary);
+  font: var(--font-caption);
+}
+
+.step-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.delete-button,
+.drag-handle {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-8);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: var(--surface-selected);
+}
+
+.delete-button:focus-visible,
+.drag-handle:focus-visible {
+  outline: 2px solid var(--brand-strawberry);
+  outline-offset: 1px;
+}
+
+.recipe-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.recipe-text input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font: var(--font-label);
+}
+
+.recipe-text textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(1.45em);
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  field-sizing: content;
+  resize: none;
+}
+
+.duration-field,
+.amount-field {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--spacing-4);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  white-space: nowrap;
+}
+
+.duration-field input {
+  width: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: right;
+}
+
+.step-ingredients {
+  margin: var(--spacing-8) 0 0 40px;
+  border-radius: var(--radius-8);
+  background: var(--background-canvas);
+}
+
+.step-ingredients summary {
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: var(--spacing-8);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.step-ingredients summary span:first-child {
+  margin-right: var(--spacing-8);
+  color: var(--text-primary);
+  font: var(--font-label);
+}
+
+.step-ingredients summary span:last-child {
+  float: right;
+}
+
+.ingredient-list {
+  padding: 0 var(--spacing-8) var(--spacing-8);
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 2.5rem 24px;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: 36px;
+  padding: 0 0 0 var(--spacing-8);
+  border-top: 1px solid var(--border-default);
+}
+
+.ingredient-name {
+  min-width: 0;
+  color: var(--text-primary);
+  font: var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+.ingredient-row input {
+  width: 72px;
+  height: 30px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--spacing-4) var(--spacing-8);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-8);
+  background: var(--surface-default);
+  color: var(--text-primary);
+  font: var(--font-caption);
+  text-align: right;
+}
+
+.ingredient-unit {
+  color: var(--text-secondary);
+  font: var(--font-caption);
+  white-space: nowrap;
+}
+
+.ingredient-row input:focus-visible {
+  background: var(--surface-selected);
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 1px;
+}
+
+.empty-ingredients {
+  margin: 0;
+  padding: var(--spacing-8);
+  color: var(--text-secondary);
+  font: var(--font-caption);
+}
+
+.recipe-step-container button ng-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+}
+
+.drag-handle {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.recipe-step-container input:focus-visible,
+.recipe-step-container textarea:focus-visible {
+  border-radius: var(--radius-8);
+  background: var(--surface-selected);
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .step-header {
+    gap: var(--spacing-8);
+  }
+
+  .step-ingredients {
+    margin-left: 0;
+  }
+}
