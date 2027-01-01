@@ -1,1 +1,40 @@
-<p>cake-assembly works!</p>
+<div class="header">
+  <div>
+    <h2>Cake Assembly</h2>
+    <p>Watch your cake come together.</p>
+  </div>
+  <div>
+    <button (click)="viewRecipe()">
+      <ng-icon name="lucideArrowLeft"></ng-icon>
+      View Recipe
+    </button>
+  </div>
+</div>
+<app-stepper [steps]="steps" [currentStep]="currentStep()" />
+<div class="simulation-view">
+  <div>Step {{ currentStep() + 1 }} of {{ steps.length }}</div>
+  <div>
+    <svg width="500" height="400" class="sceneView"></svg>
+    <h3>{{ descriptions[steps[currentStep()]].title }}</h3>
+    <span>{{ descriptions[steps[currentStep()]].description }}</span>
+  </div>
+  <div class="button-container">
+    <button (click)="previousStep()">
+      <ng-icon name="lucideArrowLeft"></ng-icon>
+      Previous step
+    </button>
+    <button>
+      <ng-icon name="lucidePlay"></ng-icon>
+      Play
+    </button>
+    <button (click)="nextStep()">
+      <ng-icon name="lucideArrowRight"></ng-icon>
+      Next step
+    </button>
+    <button (click)="restart()">
+      <ng-icon name="lucideRotateCcw"></ng-icon>
+      Restart
+    </button>
+  </div>
+  <span>Illustrated simulation</span>
+</div>
