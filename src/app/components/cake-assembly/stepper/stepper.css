@@ -1,0 +1,28 @@
+.stepper {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.step {
+  flex: 1;
+  text-align: center;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.step-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background-color: black;
+}

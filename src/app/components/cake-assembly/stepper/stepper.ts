@@ -1,9 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCheck } from '@ng-icons/lucide';
 
 @Component({
-  imports: [],
+  imports: [NgIcon],
   selector: 'app-stepper',
+  providers: [provideIcons({ lucideCheck })],
   styleUrl: './stepper.css',
   templateUrl: './stepper.html',
 })
-export class Stepper {}
+export class Stepper {
+  steps = input<string[]>([]);
+
+  // Index of the currently acitve step
+  currentStep = input(0);
+}
