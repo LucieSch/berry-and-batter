@@ -11,7 +11,9 @@
             </span>
           }
         </div>
-        <div class="step-line"></div>
+        @if (!$last) {
+          <div class="step-line"></div>
+        }
       </div>
       <div class="step-label">{{ step }}</div>
     </div>
