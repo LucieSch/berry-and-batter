@@ -4,7 +4,7 @@
     <p>Watch your cake come together.</p>
   </div>
   <div>
-    <button (click)="viewRecipe()">
+    <button class="view-recipe-button" type="button" (click)="viewRecipe()">
       <ng-icon name="lucideArrowLeft"></ng-icon>
       View Recipe
     </button>
@@ -12,26 +12,30 @@
 </div>
 <app-stepper [steps]="steps" [currentStep]="currentStep()" />
 <div class="simulation-view">
-  <div>Step {{ currentStep() + 1 }} of {{ steps.length }}</div>
-  <div>
+  <div class="simulation-meta">
+    <span class="step-count">Step {{ currentStep() + 1 }} of {{ steps.length }}</span>
+  </div>
+  <div class="scene">
     <svg width="500" height="400" class="sceneView"></svg>
-    <h3>{{ descriptions[steps[currentStep()]].title }}</h3>
-    <span>{{ descriptions[steps[currentStep()]].description }}</span>
+    <div class="scene-copy">
+      <h3>{{ descriptions[steps[currentStep()]].title }}</h3>
+      <p>{{ descriptions[steps[currentStep()]].description }}</p>
+    </div>
   </div>
   <div class="button-container">
-    <button (click)="previousStep()">
+    <button type="button" [disabled]="currentStep() === 0" (click)="previousStep()">
       <ng-icon name="lucideArrowLeft"></ng-icon>
       Previous step
     </button>
-    <button>
+    <button type="button" class="play-button">
       <ng-icon name="lucidePlay"></ng-icon>
       Play
     </button>
-    <button (click)="nextStep()">
+    <button type="button" class="next-button" [disabled]="currentStep() === steps.length - 1" (click)="nextStep()">
       <ng-icon name="lucideArrowRight"></ng-icon>
       Next step
     </button>
-    <button (click)="restart()">
+    <button type="button" class="restart-button" (click)="restart()">
       <ng-icon name="lucideRotateCcw"></ng-icon>
       Restart
     </button>
